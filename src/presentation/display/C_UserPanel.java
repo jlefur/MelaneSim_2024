@@ -292,13 +292,12 @@ public class C_UserPanel extends JPanel implements UserPanelCreator, I_ConstantS
 	/** Create the chrono block image if it null or update it if not.
 	 * @author M SALL 12.2020, */
 	public boolean hasToShowDayMoments() {
+		if(C_Parameters.PROTOCOL.contains("PNMC")) return true;
+		// rodents protocol cases)
 		switch (C_Parameters.PROTOCOL) {
 			case DODEL2 :
 			case DODEL :
 			case GERBIL :
-			case PNMC_DRIFTERS :
-			case PNMC_PLANKTON :
-			case PNMC_NEKTON :
 				return true;
 			default :
 				return false;

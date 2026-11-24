@@ -36,6 +36,7 @@ public class C_Style2dGroundType implements ValueLayerStyleOGL, I_ConstantNumeri
 				case PNMC_SHIPS :
 				case PNMC_NEKTON :
 				case PNMC_TEMPERATURE :
+				case PNMC_SHIPS_ASTAR :
 					this.colorMap = colorMapPNMC_energyGrid(this.colorMap);
 					System.out.println("PNMC energy colormap: "+this.colorMap.size()+" colors identified");
 					break;
@@ -136,7 +137,26 @@ public class C_Style2dGroundType implements ValueLayerStyleOGL, I_ConstantNumeri
 	// GETTERS
 	//
 	@Override
-	public Color getColor(double...coordinates) { return this.colorMap.get((int)this.layer.get(coordinates)); }
+	public Color getColor(double... coordinates) {
+	    double value = this.layer.get(coordinates);
+	    int key = (int) value;
+
+	    Color c = this.colorMap.get(key);
+
+	    if (c == null) {
+	        System.err.println("C_Style2dGroundType: couleur absente"
+	            + " value=" + value
+	            + " key=" + key
+	            + " coordinates=" + java.util.Arrays.toString(coordinates)
+	            + " keys=" + this.colorMap.keySet());
+
+	        return Color.MAGENTA;
+	    }
+
+	    return c;
+	}
+	//@Override
+	public Color getColor0(double...coordinates) { return this.colorMap.get((int)this.layer.get(coordinates)); }
 	@Override
 	public float getCellSize() { return cellSize.get(0); }
 }
