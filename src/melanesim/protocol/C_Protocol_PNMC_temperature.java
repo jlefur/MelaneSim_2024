@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;
 import java.util.TimeZone;
+import java.util.TreeMap;
 import java.util.TreeSet;
 
 import org.locationtech.jts.geom.Coordinate;
@@ -41,7 +42,7 @@ public class C_Protocol_PNMC_temperature extends C_Protocol_PNMC_ships {
 	 * Author Quoc-Kim BUI & Dan Moulinie 05.2026 */
 	public C_Protocol_PNMC_temperature(Context<Object> ctxt) {
 		super(ctxt);
-		this.chronogram = new C_Chronogram("/20260603_PNMC.megaptera.csv");
+		this.chronogram = new C_Chronogram("/PNMC.megaptera.csv");
 		this.whaleActivitiesChrono = new C_Chronogram(WHALE_ACTIVITY_CHRONO);
 		this.whaleActivitiesList = this.whaleActivitiesChrono.getFullEvents_Ustring();
 		int gridWidth = this.landscape.dimension_Ucell.width, gridHeight = this.landscape.dimension_Ucell.height;
@@ -66,7 +67,7 @@ public class C_Protocol_PNMC_temperature extends C_Protocol_PNMC_ships {
 	}
 	@Override
 	// public void initCalendar() { protocolCalendar.set(2021,Calendar.AUGUST,18); }// for whale development
-	public void initCalendar() { protocolCalendar.set(2021,Calendar.JULY,15); }// for whale development
+	public void initCalendar() { protocolCalendar.set(2021,Calendar.AUGUST,10); }// for whale development
 	@Override
 	/** Specifically manage ships bouncing at the limits and whales entering or leaving domain */
 	public void step_Utick() {
@@ -115,8 +116,9 @@ public class C_Protocol_PNMC_temperature extends C_Protocol_PNMC_ships {
 			oneWhale.setMyHome(currentCell);
 			this.context.remove(oneWhale);
 			this.whalesOutOfDomain.add((C_Megaptera)oneWhale);
-			for(A_Animal follower:oneWhale.getAnimalsTargetingMe()) if(follower instanceof C_Megaptera && !follower
-			        .isa_Tag())
+			for(A_Animal follower:oneWhale.getAnimalsTargetingMe()) if(follower instanceof C_Megaptera
+			        && !this.whalesOutOfDomain.contains(follower))// security
+			// && !follower.isa_Tag())
 			// && ((C_Megaptera)follower).getActivityList().isEmpty()){
 			{
 				follower.hasEnteredDomain = false;
@@ -159,11 +161,14 @@ public class C_Protocol_PNMC_temperature extends C_Protocol_PNMC_ships {
 				case WHALE_EVENT:
 					String[] whaleData = event.value2.split(EVENT_VALUE2_FIELD_SEPARATOR);
 					C_Megaptera oneWhale = new C_Megaptera(event.value1,whaleData[0],"tagged");
-					oneWhale.seta_Tag(true);
+					// oneWhale.seta_Tag(true);
 					C_SoilCellMarine homeCell = (C_SoilCellMarine)this.landscape
 					        .getGrid()[event.whereX_Ucell][event.whereY_Ucell];
 					oneWhale.setMyHome(homeCell);
 					contextualizeNewThingInContainer(oneWhale,homeCell);
+					if(C_Parameters.VERBOSE)
+					    A_Protocol.event("C_Protocol_PNMC_ships.step_Utick()",oneWhale.toString()+" has ENTERED domain",
+					            isNotError);
 					this.initWhaleActivity(oneWhale);
 					String groupCode = whaleData[1];
 					ManageWhaleGroup(oneWhale,groupCode);
@@ -205,7 +210,7 @@ public class C_Protocol_PNMC_temperature extends C_Protocol_PNMC_ships {
 	//
 	// METHODS
 	//
-	/** Use the activity list to initialize human activities columns of the file are : ID X Y date time
+	/** Use the activity list to initialize whale activities columns of the file are : ID X Y date time
 	 * @author Sall 2020, Le Fur 2026 */
 	public void initWhaleActivity(C_Megaptera oneWhale) {
 		String[] activities;
@@ -226,7 +231,7 @@ public class C_Protocol_PNMC_temperature extends C_Protocol_PNMC_ships {
 		// G solitary -> 1
 		// K pair -> 1 male, 1 female
 		// D group of 4 -> 1 female + 3 males
-		// H group of 3 -> 0 females + 2 males
+		// H group of 3 -> 1 females + 2 males
 		// C group of 2 to 3 -> 1 female + 2 males
 		// F competitor group with female and calf - -> 1 female + 1 young (sex random) + 2 males
 		// J competitor group (+ female) -> 1 female + 2 males
@@ -246,6 +251,10 @@ public class C_Protocol_PNMC_temperature extends C_Protocol_PNMC_ships {
 			case "D":// D group of 4 -> 1 female + 3 males
 				if(oneWhale.testMale()){
 					otherWhale = createFollower(oneWhale,alterSex,0);// female
+					// // switch activities between male and female
+					// otherWhale.setActivityList(oneWhale.getActivityList());
+					// oneWhale.setActivityList(new TreeMap<String,Coordinate>());
+
 					oneWhale.setTarget(otherWhale);
 					for(int i = 1; i<3; i++) createFollower(oneWhale,sex,i).setTarget(otherWhale);
 				}

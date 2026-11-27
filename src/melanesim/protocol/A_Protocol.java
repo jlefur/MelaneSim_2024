@@ -49,6 +49,7 @@ public abstract class A_Protocol implements I_Protocol, I_ConstantString, I_Cons
 	// TODO JLF 2014.08, 2015.03 Multiscale contexts: several protocols with their own calendar should run concurrently.
 	// The field should thus not be static
 	public static C_Calendar protocolCalendar = null;
+	public static Calendar previousProtocolCalendar;
 	public C_Landscape landscape = null;// TODO JLF 2015.12 ->I_container landscape
 	protected Context<Object> context = null;
 	protected TreeSet<A_Inspector> inspectorList = null;
@@ -65,6 +66,7 @@ public abstract class A_Protocol implements I_Protocol, I_ConstantString, I_Cons
 		// CALENDAR
 		A_Protocol.protocolCalendar = new C_Calendar();
 		initCalendar();// sets the date for the beginning of the simulation
+		A_Protocol.previousProtocolCalendar = (Calendar) A_Protocol.protocolCalendar.clone();
 		System.out.println("A_Protocol.constructor(): simulation starts on "+protocolCalendar.stringHourDate());
 		// INSPECTORS
 		// NB: Protocol inspectors are instantiated in daughter protocols - JLF 2024
@@ -114,6 +116,7 @@ public abstract class A_Protocol implements I_Protocol, I_ConstantString, I_Cons
 
 		// Manage chrono events if this protocol uses a chrono event file.
 		if(chronogram!=null) this.updateUniverseFromChrono();
+		A_Protocol.previousProtocolCalendar.setTimeInMillis(A_Protocol.protocolCalendar.getTimeInMillis());
 		this.manageTimeLandmarks();
 		// LIVE AND LET DIE //
 		this.removeDeadThings();// Kind of garbage collector for things tagged dead

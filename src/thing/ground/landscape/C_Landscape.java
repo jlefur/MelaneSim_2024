@@ -33,6 +33,7 @@ import repast.simphony.valueLayer.GridValueLayer;
 import thing.A_Animal;
 import thing.A_Organism;
 import thing.A_VisibleAgent;
+import thing.C_Megaptera;
 import thing.I_SituatedThing;
 import thing.dna.I_DiploidGenome;
 import thing.ground.A_SupportedContainer;
@@ -557,15 +558,31 @@ public class C_Landscape implements I_ConstantString {
 	 * @param thing I_situated_thing
 	 * @return coordinate of the agent in meter */
 	public Coordinate getThingCoord_Umeter(I_SituatedThing thing) {
-		// we call the ground manager to ask him the agent coordinate
-		Coordinate co = getThingCoord_Ucs(thing);
-		return new Coordinate(co.x*C_Parameters.UCS_WIDTH_Umeter,co.y*C_Parameters.UCS_WIDTH_Umeter);// cs*m.cs^-1
+		Coordinate thingCoord_Ucs = getThingCoord_Ucs(thing);
+		return new Coordinate(thingCoord_Ucs.x*C_Parameters.UCS_WIDTH_Umeter,thingCoord_Ucs.y
+		        *C_Parameters.UCS_WIDTH_Umeter);// cs*m.cs^-1
 	}
 	/** Coordinate getter in unit of Continuous Space
 	 * @param thing any object
 	 * @return Object coordinate in continuous space unit. <br>
 	 *         rev. jlf 02.2018 */
 	public Coordinate getThingCoord_Ucs(I_SituatedThing thing) {
+		NdPoint location = continuousSpace.getLocation(thing);
+		if(location!=null) return new Coordinate(location.getX(),location.getY());
+		else// return null;
+		{
+			// Soil cells normally return null (not contextualized in space)
+			if(thing instanceof C_SoilCell && !(thing instanceof C_Megaptera)){
+				return thing.getCoordinate_Ucs();
+			}
+			// else problem
+			else{
+				A_Protocol.event("C_Landscape.getThingCoord_Ucs","PB "+thing,isError);
+				return null;
+			}
+		}
+	}
+	public Coordinate getThingCoord_Ucs0(I_SituatedThing thing) {
 		NdPoint location = continuousSpace.getLocation(thing);
 		if(location!=null) return new Coordinate(location.getX(),location.getY());
 		else{

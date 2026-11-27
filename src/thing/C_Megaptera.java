@@ -1,13 +1,15 @@
 package thing;
 
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.List;
 import java.util.TreeMap;
 
 import org.locationtech.jts.geom.Coordinate;
 
 import data.C_Parameters;
 import data.constants.I_ConstantPNMC;
-import data.converters.C_ConvertTimeAndSpace;
 import melanesim.protocol.A_Protocol;
 import repast.simphony.valueLayer.GridValueLayer;
 import thing.dna.I_DiploidGenome;
@@ -46,7 +48,7 @@ public class C_Megaptera extends A_Amniote implements I_MarineActor, I_ConstantP
 	@Override
 	public void step_Utick() {
 		if(this.activityList.isEmpty() && this.target==null){
-			// TODO number in source JLF 09.2026 in nov. all whales are back to antartica
+			// TODO number in source JLF 09.2026 in nov. all whales are back to Antarctica
 			if(A_Protocol.protocolCalendar.get(Calendar.MONTH)==10) this.MarkAsLeftDomain();
 			// TODO number in source JLF 09.2026 prematurely leaves the domain
 			else if(Math.random()>.9) this.MarkAsLeftDomain();
@@ -80,6 +82,8 @@ public class C_Megaptera extends A_Amniote implements I_MarineActor, I_ConstantP
 			follower.hasLeftDomain = true;
 			follower.hasEnteredDomain = false;
 		}
+		// if a male is tagged and targets a follower female 11.2026
+		if(this.target instanceof C_Megaptera) ((C_Megaptera)this.target).MarkAsLeftDomain();
 		this.hasEnteredDomain = false;
 	}
 	/** Whales leaving domain have to remove their cell target but not the whale they target if any */
@@ -101,103 +105,70 @@ public class C_Megaptera extends A_Amniote implements I_MarineActor, I_ConstantP
 		this.activityList.put(dateKey,location);
 	}
 	/** Move the tracked whale<br>
-	 * @author MS 08.2021, JLF 07.2026 */
+	 * @author MS 08.2021, JLF 07.2026, chatGPT 11.2026 */
 	public void manageActivities() {
-		Object[] keys = this.activityList.keySet().toArray();
 		int targetX, targetY;
-		for(int i = 0; i<this.activityList.size(); i++){
-			if(this.isIncludedInTimeStepInterval((String)keys[i])){
-				Coordinate target = this.activityList.get(keys[i]);
-				targetX = (int)target.getX();
-				targetY = (int)target.getY();
-				if(targetX>=0 && targetX<A_VisibleAgent.myLandscape.getDimension_Ucell().getWidth()// If within domain
-				        && targetY>=0 && targetY<A_VisibleAgent.myLandscape.getDimension_Ucell().getHeight()){
-					if(this.hasLeftDomain){ // reentering the domain (only switch tags in/out then return to protocol)
-						this.hasEnteredDomain = true;
-						for(A_Animal follower:this.animalsTargetingMe){
-							follower.hasLeftDomain = false;
-							follower.hasEnteredDomain = true;
-						}
-						this.hasLeftDomain = false;
-						return;
+		for(String key:this.retrieveCurrentActivityKeys()){
+			Coordinate target = this.activityList.get(key);
+			targetX = (int)target.getX();
+			targetY = (int)target.getY();
+			// If within domain
+			if(targetX>=0 && targetX<A_VisibleAgent.myLandscape.getDimension_Ucell().getWidth() && targetY>=0
+			        && targetY<A_VisibleAgent.myLandscape.getDimension_Ucell().getHeight()){
+				if(this.hasLeftDomain){ // reentering the domain (switch tags in/out)
+					this.hasEnteredDomain = true;
+					for(A_Animal follower:this.animalsTargetingMe){
+						follower.hasLeftDomain = false;
+						follower.hasEnteredDomain = true;
 					}
-					else{ // if within domain
-						A_VisibleAgent.myLandscape.moveToLocation(this,target);
-						A_VisibleAgent.myLandscape.translate(this,new Coordinate(.01,.01));// Position whale in its cell
-						this.setTarget((C_SoilCellMarine)A_VisibleAgent.myLandscape.getGrid()[targetX][targetY]);
-						C_Megaptera.MyvalueLayer.set(BLACK_MAP_COLOR,this.currentSoilCell.retrieveLineNo(),
-						        this.currentSoilCell.retrieveColNo());
-						A_VisibleAgent.myLandscape.getValueLayer().set(BLACK_MAP_COLOR,this.currentSoilCell
-						        .retrieveLineNo(),this.currentSoilCell.retrieveColNo());
-						this.computeMaxDispersalDistance_Umeter();
-					}
+					this.hasLeftDomain = false;
+					return;// Let the protocol reinsert the whale before resuming activities
 				}
-				else MarkAsLeftDomain(); // is out of domain; switch tags in/out
+				else{ // if within domain
+					A_VisibleAgent.myLandscape.moveToLocation(this,target);
+					A_VisibleAgent.myLandscape.translate(this,new Coordinate(.01,.01));// Position whale in its cell
+					this.setTarget((C_SoilCellMarine)A_VisibleAgent.myLandscape.getGrid()[targetX][targetY]);
+					C_Megaptera.MyvalueLayer.set(BLACK_MAP_COLOR,this.currentSoilCell.retrieveLineNo(),
+					        this.currentSoilCell.retrieveColNo());
+					A_VisibleAgent.myLandscape.getValueLayer().set(BLACK_MAP_COLOR,this.currentSoilCell
+					        .retrieveLineNo(),this.currentSoilCell.retrieveColNo());
+					this.computeMaxDispersalDistance_Umeter();
+				}
 			}
+			else MarkAsLeftDomain(); // is out of domain; switch tags in/out
 		}
 	}
 	//
-	// GETTERS
+	// SETTER and GETTERS
 	//
+	public void setActivityList(TreeMap<String,Coordinate> actList) { this.activityList = actList; }
+	public TreeMap<String,Coordinate> getActivityList() { return activityList; }
+
 	public String retrieveMyId() { return this.myName.split(NAMES_SEPARATOR,2)[1]; }
 
-	/** key is in the form "MMDD-HH:MM" @author JLF 07.2026 */
-	public boolean isIncludedInTimeStepInterval(String key) {
-		Boolean flag = false;
-		int iMonth = Integer.parseInt(key.substring(0,2))-1;
-		int iDay = Integer.parseInt(key.substring(2,4));
-		if((A_Protocol.protocolCalendar.get(Calendar.MONTH)==iMonth) && (A_Protocol.protocolCalendar.get(
-		        Calendar.DAY_OF_MONTH)==iDay)){
-			key = key.substring(5);
-			String[] keyTime = key.split(HOUR_MINUTE_SEPARATOR);// get hour, minute
-			String tickUnit = C_ConvertTimeAndSpace.tick_UcalendarUnit;
-			double simulationTime_Utick = this.getCurrentSimulationTime_Utick(tickUnit);
-			switch(tickUnit){
-				case "H":{
-					double activityTime = Double.parseDouble(keyTime[0])+Double.parseDouble(keyTime[1])/60;
-					if(((simulationTime_Utick-activityTime)>=0) && ((simulationTime_Utick
-					        -activityTime)<=C_ConvertTimeAndSpace.tick_Ucalendar)){
-						flag = true;
-					}
-				}
-					break;
-				case "M":{
-					double activityTime = Double.parseDouble(keyTime[0])*60+Double.parseDouble(keyTime[1]);
-					if(((simulationTime_Utick-activityTime)>=0) && ((simulationTime_Utick
-					        -activityTime)<=C_ConvertTimeAndSpace.tick_Ucalendar)) flag = true;
-				}
-					break;
-				case "S":{
-					double activityTime = Double.parseDouble(keyTime[0])*3600+(Double.parseDouble(keyTime[1])*60);
-					if(((simulationTime_Utick-activityTime)>=0) && ((simulationTime_Utick
-					        -activityTime)<=C_ConvertTimeAndSpace.tick_Ucalendar)) flag = true;
-				}
-					break;
-			}
+	/** Retrieve annual activities occurring during the current tick */
+	private List<String> retrieveCurrentActivityKeys() {
+		Calendar currentDate = A_Protocol.protocolCalendar;
+		Calendar previousDate = A_Protocol.previousProtocolCalendar;
+
+		SimpleDateFormat format = new SimpleDateFormat("MMdd-HH:mm");
+		format.setTimeZone(currentDate.getTimeZone());
+
+		String previousKey = format.format(previousDate.getTime());
+		String currentKey = format.format(currentDate.getTime());
+
+		List<String> keys = new ArrayList<String>();
+
+		if(previousDate.get(Calendar.YEAR)==currentDate.get(Calendar.YEAR)){
+			keys.addAll(this.activityList.subMap(previousKey,false,currentKey,true).keySet());
 		}
-		return flag;
-	}
-	/** TODO MS de JLF 03.2021 inclure MS, D, MON, Y */
-	public double getCurrentSimulationTime_Utick(String unit) {
-		double simulationTime = .0;
-		switch(unit){
-			case "H":
-				simulationTime = A_Protocol.protocolCalendar.get(Calendar.HOUR_OF_DAY)+(A_Protocol.protocolCalendar.get(
-				        Calendar.MINUTE)/60);
-				break;
-			case "M":
-				simulationTime = (A_Protocol.protocolCalendar.get(Calendar.HOUR_OF_DAY)*60)+A_Protocol.protocolCalendar
-				        .get(Calendar.MINUTE);
-				break;
-			case "S":
-				simulationTime = (A_Protocol.protocolCalendar.get(Calendar.HOUR_OF_DAY)*3600)
-				        +(A_Protocol.protocolCalendar.get(Calendar.MINUTE)*60)+A_Protocol.protocolCalendar.get(
-				                Calendar.SECOND);
-				break;
+		else{
+			// Year transition
+			keys.addAll(this.activityList.tailMap(previousKey,false).keySet());
+			keys.addAll(this.activityList.headMap(currentKey,true).keySet());
 		}
-		return simulationTime;
+		return keys;
 	}
 	@Override
 	public DriverType getTypeActeur() { return DriverType.WHALE; }
-	public TreeMap<String,Coordinate> getActivityList() { return activityList; }
 }

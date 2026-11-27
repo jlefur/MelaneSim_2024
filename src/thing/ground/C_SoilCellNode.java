@@ -2,7 +2,7 @@ package thing.ground;
 
 /** Node Class from A* algorithm
  * @author Marcelo Surriabre 2018, adapted J. Le Fur, april 2022 */
-public abstract class C_SoilCellNode extends C_SoilCellGraphed {
+public abstract class C_SoilCellNode extends C_SoilCell {
 
 	private int g;
 	private int f;
