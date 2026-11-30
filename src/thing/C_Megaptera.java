@@ -38,7 +38,8 @@ public class C_Megaptera extends A_Amniote implements I_MarineActor, I_ConstantP
 		this.sexualMature = true;
 		if(this.testFemale()) this.setDesire(WANDER);
 		this.energy_Ukcal = WHALE_ENERGY_Ukcal;
-		if(C_Parameters.VERBOSE) A_Protocol.event("C_Megaptera.C_Megaptera(): ",this.toString()+" CREATED",isNotError);
+		//if(C_Parameters.VERBOSE) 
+			A_Protocol.event("C_Megaptera.C_Megaptera(): ",this.toString()+" CREATED",isNotError);
 	}
 	//
 	// OVERRIDEN METHOD

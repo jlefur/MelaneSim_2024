@@ -30,6 +30,7 @@ import repast.simphony.engine.environment.RunState;
 import repast.simphony.engine.schedule.ScheduledMethod;
 import repast.simphony.essentials.RepastEssentials;
 import repast.simphony.util.collections.IndexedIterable;
+import repast.simphony.valueLayer.GridValueLayer;
 import thing.C_Plankton;
 import thing.A_Animal;
 import thing.A_NDS;
@@ -66,7 +67,7 @@ public abstract class A_Protocol implements I_Protocol, I_ConstantString, I_Cons
 		// CALENDAR
 		A_Protocol.protocolCalendar = new C_Calendar();
 		initCalendar();// sets the date for the beginning of the simulation
-		A_Protocol.previousProtocolCalendar = (Calendar) A_Protocol.protocolCalendar.clone();
+		A_Protocol.previousProtocolCalendar = (Calendar)A_Protocol.protocolCalendar.clone();
 		System.out.println("A_Protocol.constructor(): simulation starts on "+protocolCalendar.stringHourDate());
 		// INSPECTORS
 		// NB: Protocol inspectors are instantiated in daughter protocols - JLF 2024
