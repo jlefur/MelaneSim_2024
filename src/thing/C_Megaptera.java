@@ -5,29 +5,31 @@ import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;
 import java.util.TreeMap;
+import java.util.TreeSet;
 
 import org.locationtech.jts.geom.Coordinate;
 
-import data.C_Parameters;
 import data.constants.I_ConstantPNMC;
 import melanesim.protocol.A_Protocol;
 import repast.simphony.valueLayer.GridValueLayer;
 import thing.dna.I_DiploidGenome;
 import thing.dna.species.C_GenomeMegaptera;
 import thing.ground.C_SoilCellMarine;
-/** @author JLF 06.2026 */
+/** @author JLF 06-12.2026 */
 public class C_Megaptera extends A_Amniote implements I_MarineActor, I_ConstantPNMC {
 	//
 	// FIELD
 	//
 	private TreeMap<String,Coordinate> activityList = new TreeMap<String,Coordinate>();
+	private TreeSet<C_Megaptera> followers = new TreeSet<C_Megaptera>();
 	protected static GridValueLayer MyvalueLayer;
 	//
 	// CONSTRUCTOR
 	//
-	public C_Megaptera(I_DiploidGenome genome) {
+	private C_Megaptera(I_DiploidGenome genome) {
 		super(new C_GenomeMegaptera());
 		this.setAge_Uday(1.);
+		this.energy_Ukcal = WHALE_ENERGY_Ukcal;
 	}
 	public C_Megaptera(String myID,String sex,String tagged) {
 		this(new C_GenomeMegaptera());
@@ -36,14 +38,18 @@ public class C_Megaptera extends A_Amniote implements I_MarineActor, I_ConstantP
 		else this.setMale(false);
 		this.setAge_Uday(4380.);// 12 years TODO jlf 06.2026 number in source age at creation adult whales
 		this.sexualMature = true;
-		if(this.testFemale()) this.setDesire(WANDER);
-		this.energy_Ukcal = WHALE_ENERGY_Ukcal;
-		//if(C_Parameters.VERBOSE) 
-			A_Protocol.event("C_Megaptera.C_Megaptera(): ",this.toString()+" CREATED",isNotError);
+		// if(C_Parameters.VERBOSE)
+		A_Protocol.event("C_Megaptera.C_Megaptera(): ",this.toString()+" CREATED",isNotError);
 	}
 	//
-	// OVERRIDEN METHOD
+	// OVERRIDEN METHODS
 	//
+	/** Do nothing */
+	@Override
+	protected boolean processTarget() {
+		this.actionWander();
+		return true;
+	}
 	@Override
 	public boolean actionMateWithMale(I_ReproducingThing male) { return false; }
 	@Override
@@ -51,17 +57,21 @@ public class C_Megaptera extends A_Amniote implements I_MarineActor, I_ConstantP
 		if(this.activityList.isEmpty() && this.target==null){
 			// TODO number in source JLF 09.2026 in nov. all whales are back to Antarctica
 			if(A_Protocol.protocolCalendar.get(Calendar.MONTH)==10) this.MarkAsLeftDomain();
-			// TODO number in source JLF 09.2026 prematurely leaves the domain
-			else if(Math.random()>.9) this.MarkAsLeftDomain();
 		}
-		super.step_Utick();
+		if(!this.hasLeftDomain) super.step_Utick();
 		this.manageActivities();
-		this.actionWander();
+	}
+	/** Do not remove reference to megaptera target<br>
+	 * jlf 12.2026 */
+	@Override
+	public void discardTarget() {
+		if((this.target!=null) && !(this.target instanceof C_Megaptera)) super.discardTarget();
 	}
 	/** Wander with slow factor JLF 02.2018 */
 	@Override
 	public void actionWander() {
-		this.setNewRandomMove(this.speed_UmeterByTick/SLOW_FACTOR);
+		this.setNewRandomMove(this.speed_UmeterByTick);
+//		this.setNewRandomMove(this.speed_UmeterByTick/SLOW_FACTOR);
 		this.actionMove();
 	}
 	@Override
@@ -74,12 +84,12 @@ public class C_Megaptera extends A_Amniote implements I_MarineActor, I_ConstantP
 		super.discardThis();
 	}
 	//
-	// METHODS
+	// SPECIFIC METHODS
 	//
 	public void MarkAsLeftDomain() {
 		// is out of domain; switch tags in/out
 		this.hasLeftDomain = true;
-		for(A_Animal follower:this.animalsTargetingMe){
+		for(A_Animal follower:this.followers){
 			follower.hasLeftDomain = true;
 			follower.hasEnteredDomain = false;
 		}
@@ -89,12 +99,13 @@ public class C_Megaptera extends A_Amniote implements I_MarineActor, I_ConstantP
 	}
 	/** Whales leaving domain have to remove their cell target but not the whale they target if any */
 	public void discardCellTarget() {
-		if((this.target!=null) && (this.target instanceof C_SoilCellMarine)){
-			if(!((A_VisibleAgent)this.target).animalsTargetingMe.remove(this))
-			    A_Protocol.event("C_Megaptera.discardCellTarget()","could not remove ref. to "+this+" in "+this.target,
-			            isError);
-			this.target = null;// continue anyway
-		} // else target is already null
+		if(!(this.target instanceof C_Megaptera)) this.discardTarget();
+		// {
+		// if(!((A_VisibleAgent)this.target).animalsTargetingMe.remove(this))
+		// A_Protocol.event("C_Megaptera.discardCellTarget()","could not remove ref. to "+this+" in "+this.target,
+		// isError);
+		// this.target = null;// continue anyway
+		// } // else target is already null
 	}
 	/** Declare the temperature valueLayer
 	 * @author JLF 07.2026 */
@@ -140,10 +151,13 @@ public class C_Megaptera extends A_Amniote implements I_MarineActor, I_ConstantP
 		}
 	}
 	//
-	// SETTER and GETTERS
+	// SETTERS and GETTERS
 	//
 	public void setActivityList(TreeMap<String,Coordinate> actList) { this.activityList = actList; }
 	public TreeMap<String,Coordinate> getActivityList() { return activityList; }
+
+	public TreeSet<C_Megaptera> getFollowers() { return followers; }
+	public void setFollowers(TreeSet<C_Megaptera> followers) { this.followers = followers; }
 
 	public String retrieveMyId() { return this.myName.split(NAMES_SEPARATOR,2)[1]; }
 

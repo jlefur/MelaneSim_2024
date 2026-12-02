@@ -21,10 +21,11 @@ public class C_GenomeMegaptera extends C_GenomeAmniota {
 	public C_GenomeMegaptera() {
 		super();
 		// source: https://observatoire-fauna.fr/programmes/referentiel-especes/fiche-espece/60867
-		alleles.put(LITTER_SIZE,1.);
-		alleles.put(MATING_LATENCY_Uday,912.5); // 2 à 3 ans
-		alleles.put(GESTATION_LENGTH_Uday,334.8); // 10 à 12 mois
+		this.alleles.put(LITTER_SIZE,1.);
+		this.alleles.put(MATING_LATENCY_Uday,912.5); // 2 à 3 ans
+		this.alleles.put(GESTATION_LENGTH_Uday,334.8); // 10 à 12 mois
 		this.alleles.put(WEANING_AGE_Uday,365.);// environ un an
+		this.alleles.put(SEXUAL_MATURITY_Uday, 1825.); //5 ans (entre 4 et 10 ans, parfois jusqu'à 15 ans selon les populations www.cetace.info)
 		this.alleles.put(SPEED_UmeterByDay,120000.);// 5km/h (La baleine à bosse (Megaptera novaeangliae) nage à une
 		                                            // vitesse moyenne de croisière comprise entre 5 et 10 km/h (environ
 		                                            // 4 nœuds) lors de ses déplacements et de ses migrations. Sa

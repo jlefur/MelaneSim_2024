@@ -32,6 +32,18 @@ public interface I_ConstantString {
 	public final String CSV_FIELD_SEPARATOR = ";";
 	public final String NAMES_SEPARATOR = "_";// used when event value2 is a list
 
+	// DESIRES
+	public final String FEED = "FEED";
+	public final String FLEE = "FLEE";
+	public final String REPRODUCE = "REPRODUCE";
+	public final String SUCKLE = "SUCKLE";
+	public final String HIDE = "HIDE";
+	public final String NONE = "NONE";
+	public final String REST = "REST";
+	public final String STANDBY = "STILL";
+	public final String TRAVEL = "TRAVEL";
+	public final String WANDER = "WANDER";
+	
 	// LIFE TRAITS CONSTANTS - used in genomes
 	public static final String LITTER_SIZE = "litterSize";
 	public static final String WEANING_AGE_Uday = "weaningAge_Uday";

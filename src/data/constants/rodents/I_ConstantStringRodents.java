@@ -17,18 +17,6 @@ public interface I_ConstantStringRodents extends I_ConstantString {
 
 	public final String RASTER_PATH_RODENTS = "data_raster/rodents/";
 
-	// DESIRES
-	public final String FEED = "FEED";
-	public final String FLEE = "FLEE";
-	public final String REPRODUCE = "REPRODUCE";
-	public final String SUCKLE = "SUCKLE";
-	public final String HIDE = "HIDE";
-	public final String NONE = "NONE";
-	public final String REST = "REST";
-	public final String STANDBY = "STILL";
-	public final String TRAVEL = "TRAVEL";
-	public final String WANDER = "WANDER";
-
 	// RODENTS PROTOCOL NAMES - used in context creator
 	public static final String BANDIA = "rodents.BANDIA";
 	public static final String CAGES = "rodents.CAGES";

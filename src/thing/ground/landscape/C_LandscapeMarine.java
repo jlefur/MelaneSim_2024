@@ -60,6 +60,16 @@ public class C_LandscapeMarine extends C_Landscape implements I_ConstantPNMC {
 	/** Remove plankton (and nekton) only washed along the shores JLF 2024, 2026<br>
 	 * animals tracked closed to the shores are not concerned */
 	public void translate(A_VisibleAgent thing, Coordinate moveDistance_Umeter) {
+		if(thing instanceof C_Megaptera){
+			Coordinate position_Ucs = thing.getCoordinate_Ucs();
+			int x = (int)Math.floor((position_Ucs.x+moveDistance_Umeter.x/C_Parameters.UCS_WIDTH_Umeter)
+			        /C_Parameters.CELL_SIZE_UcontinuousSpace);
+			int y = (int)Math.floor((position_Ucs.y+moveDistance_Umeter.y/C_Parameters.UCS_WIDTH_Umeter)
+			        /C_Parameters.CELL_SIZE_UcontinuousSpace);
+
+			if(x>=0 && x<dimension_Ucell.width && y>=0 && y<dimension_Ucell.height)
+			    if(((C_SoilCellMarine)grid[x][y]).isTerrestrial()) return;
+		}
 		if(thing instanceof C_Plankton){
 			C_SoilCellMarine cell = (C_SoilCellMarine)thing.getCurrentSoilCell();
 			if(cell.getSpeedEastward_UmeterPerSec()==0.0 && cell.getSpeedNorthward_UmeterPerSec()==0.0){

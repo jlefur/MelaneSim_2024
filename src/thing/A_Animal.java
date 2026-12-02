@@ -21,7 +21,6 @@ import thing.ground.A_SupportedContainer;
 import thing.ground.I_Container;
 import thing.ground.landscape.C_Landscape;
 import thing.rodents.C_BorreliaCrocidurae;
-import thing.rodents.C_Rodent;
 
 /** This class accounts for animals as moving agents.
  * @author Q.Baduel, J-E Longueville, J. Le Fur 2011-02, 2013.01, 04.2015, 09.2020 */
@@ -313,7 +312,6 @@ public abstract class A_Animal extends A_Organism implements I_ConstantNumeric {
 		this.setNewRandomMove();
 		this.actionMove();
 	}
-	/***/
 	public boolean actionHide() { return false; }
 	/** If desire=FORAGE select the cell set with the best affinity<br>
 	 * NB:second stage of the perception-deliberation-action scheme of Ferber 1999 :<br>
@@ -552,10 +550,6 @@ public abstract class A_Animal extends A_Organism implements I_ConstantNumeric {
 	 * @param speed agent or agent's vehicle speed
 	 * @author LeFur 08.2012, 08.2017 */
 	protected boolean isArrived(double speed) {
-//ICI//		if(this.isDead()){
-//			A_Protocol.event("A_Animal.isArrived",this+" is dead, returning false",isError);
-//			return false;
-//		}
 		Coordinate currentCoord_Umeter = this.getCoordinate_Umeter();
 		if(this.target==null){
 			A_Protocol.event("A_Animal.isArrived",this+" owns no target, returning false",isError);

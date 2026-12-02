@@ -16,11 +16,8 @@ import data.C_Parameters;
 import data.C_ReadRasterDouble;
 import repast.simphony.context.Context;
 import repast.simphony.valueLayer.GridValueLayer;
-import thing.A_Animal;
 import thing.A_NDS;
-import thing.A_VisibleAgent;
 import thing.C_Megaptera;
-import thing.C_Ship_cargo;
 import thing.I_SituatedThing;
 import thing.ground.C_SoilCellMarine;
 import thing.ground.I_Container;
@@ -85,18 +82,17 @@ public class C_Protocol_PNMC_temperature extends C_Protocol_PNMC_ships {
 			if(oneWhale.hasEnteredDomain){
 				this.whalesOutOfDomain.remove(oneWhale);
 				this.contextualizeNewThingInContainer(oneWhale,oneWhale.retrieveMyHome());
-				//if(C_Parameters.VERBOSE)
-				    A_Protocol.event("C_Protocol_PNMC_ships.step_Utick()",oneWhale.toString()+" has ENTERED domain",
-				            isNotError);
-				for(A_Animal follower:oneWhale.getAnimalsTargetingMe()) //
-				    if((follower instanceof C_Megaptera) && this.whalesOutOfDomain.remove(follower)){
-					    // this.context.add(follower);
+				// if(C_Parameters.VERBOSE)
+				A_Protocol.event("C_Protocol_PNMC_ships.step_Utick()",oneWhale.toString()+" has ENTERED domain",
+				        isNotError);
+				for(C_Megaptera follower:oneWhale.getFollowers()) //
+				    if(this.whalesOutOfDomain.remove(follower)){
 					    follower.hasEnteredDomain = true;
 					    follower.hasLeftDomain = false;
 					    this.contextualizeNewThingInContainer(follower,follower.retrieveMyHome());
-					    //if(C_Parameters.VERBOSE)
-					        A_Protocol.event("C_Protocol_PNMC_ships.step_Utick()",follower.toString()
-					                +" has ENTERED domain",isNotError);
+					    // if(C_Parameters.VERBOSE)
+					    A_Protocol.event("C_Protocol_PNMC_ships.step_Utick()",follower.toString()+" has ENTERED domain",
+					            isNotError);
 				    }
 				oneWhale.hasEnteredDomain = false;
 				oneWhale.setEnergy_Ukcal(WHALE_ENERGY_Ukcal);
@@ -110,19 +106,15 @@ public class C_Protocol_PNMC_temperature extends C_Protocol_PNMC_ships {
 			I_Container currentCell;// temp variable
 			currentCell = oneWhale.getCurrentSoilCell();
 			currentCell.agentLeaving((I_SituatedThing)oneWhale);
-			if(oneWhale.getTarget() instanceof C_Megaptera) whales_checkLeavingWorld((C_Megaptera)oneWhale.getTarget());
 			oneWhale.discardCellTarget();
 			oneWhale.setMyHome(currentCell);
 			this.context.remove(oneWhale);
 			this.whalesOutOfDomain.add((C_Megaptera)oneWhale);
-			for(A_Animal follower:oneWhale.getAnimalsTargetingMe()) if(follower instanceof C_Megaptera
-			        && !this.whalesOutOfDomain.contains(follower))// security
-			// && !follower.isa_Tag())
-			// && ((C_Megaptera)follower).getActivityList().isEmpty()){
+			for(C_Megaptera follower:oneWhale.getFollowers()) if(!this.whalesOutOfDomain.contains(follower))// security
 			{
 				follower.hasEnteredDomain = false;
 				follower.hasLeftDomain = true;
-				whales_checkLeavingWorld((C_Megaptera)follower);
+				whales_checkLeavingWorld(follower);
 			}
 		}
 	}
@@ -223,7 +215,13 @@ public class C_Protocol_PNMC_temperature extends C_Protocol_PNMC_ships {
 			                    Double.parseDouble(activities[4]))//
 			            ,activities[0],activities[1]);
 		}
-		oneWhale.manageActivities();
+		if(this.whaleActivitiesList.isEmpty())
+		    A_Protocol.event("C_Protocol_PNMC_temperature.whales_initActivity(): ",oneWhale+" has no activity list",
+		            isError);
+		else{
+			oneWhale.setDesire(NONE);
+			oneWhale.manageActivities();
+		}
 	}
 	protected void whales_manageFollowersGroups0(C_Megaptera oneWhale, String groupCode) {}
 	protected void whales_manageFollowersGroups(C_Megaptera oneWhale, String groupCode) {
@@ -250,20 +248,24 @@ public class C_Protocol_PNMC_temperature extends C_Protocol_PNMC_ships {
 			case "D":// D group of 4 -> 1 female + 3 males
 				if(oneWhale.testMale()){
 					otherWhale = whales_createFollower(oneWhale,alterSex,0);// female
-					// // switch activities between male and female
-					// otherWhale.setActivityList(oneWhale.getActivityList());
-					// oneWhale.setActivityList(new TreeMap<String,Coordinate>());
+					// switch activities between male and female
+					otherWhale.setActivityList(oneWhale.getActivityList());
+					oneWhale.setActivityList(new TreeMap<String,Coordinate>());
+					otherWhale.setDesire(NONE);// no decision process for tracked whales
+					oneWhale.setDesire("");
 
 					oneWhale.setTarget(otherWhale);
 					for(int i = 1; i<3; i++) whales_createFollower(oneWhale,sex,i).setTarget(otherWhale);
 				}
-				else for(int i = 1; i<4; i++) whales_createFollower(oneWhale,alterSex,i).setTarget(oneWhale);// three males
+				else for(int i = 1; i<4; i++) whales_createFollower(oneWhale,alterSex,i).setTarget(oneWhale);// three
+				                                                                                             // males
 				break;
 		}
 	}
 	protected C_Megaptera whales_createFollower(C_Megaptera oneWhale, String sex, int index) {
 		C_Megaptera otherWhale;
 		otherWhale = new C_Megaptera(oneWhale.retrieveMyId()+"_"+index,sex,"follower");
+		oneWhale.getFollowers().add(otherWhale);
 		otherWhale.setMyHome(oneWhale.getCurrentSoilCell());
 		contextualizeNewThingInContainer(otherWhale,(C_SoilCellMarine)oneWhale.getCurrentSoilCell());
 		return otherWhale;
