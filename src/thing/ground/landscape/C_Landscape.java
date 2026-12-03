@@ -559,6 +559,9 @@ public class C_Landscape implements I_ConstantString {
 	 * @return coordinate of the agent in meter */
 	public Coordinate getThingCoord_Umeter(I_SituatedThing thing) {
 		Coordinate thingCoord_Ucs = getThingCoord_Ucs(thing);
+		if (thingCoord_Ucs == null){
+			System.out.println();
+		}
 		return new Coordinate(thingCoord_Ucs.x*C_Parameters.UCS_WIDTH_Umeter,thingCoord_Ucs.y
 		        *C_Parameters.UCS_WIDTH_Umeter);// cs*m.cs^-1
 	}

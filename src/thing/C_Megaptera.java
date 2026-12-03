@@ -51,6 +51,11 @@ public class C_Megaptera extends A_Amniote implements I_MarineActor, I_ConstantP
 		return true;
 	}
 	@Override
+	public String getDesire() {
+	    if (!this.activityList.isEmpty()) return NONE;
+	    else return super.getDesire();
+	}
+	@Override
 	public boolean actionMateWithMale(I_ReproducingThing male) { return false; }
 	@Override
 	public void step_Utick() {

@@ -112,7 +112,7 @@ public class C_UserPanelEnergyLinearGrid extends JPanel implements I_ConstantIma
 	        new Channel("shi","ship",SHIP_ICON,()->C_Parameters.getMultiplier(DriverType.SHIP),v->C_Parameters
 	                .setMultiplier(DriverType.SHIP,v)),//
 	        new Channel("wha","whale",WHALE_ICON,()->C_Parameters.getMultiplier(DriverType.WHALE),v->C_Parameters
-	                .setMultiplier(DriverType.SHIP,v)));//
+	                .setMultiplier(DriverType.WHALE,v)));//
 	// new Channel("mou", "mount", MOUNT_ICON, () -> C_Parameters.MOUNT_MULTIPLIER,
 	// v -> C_Parameters.MOUNT_MULTIPLIER = v), //
 	// new Channel("tem", "temperature", TEMPERATURE_ICON, () -> C_Parameters.TEMPERATURE_MULTIPLIER,

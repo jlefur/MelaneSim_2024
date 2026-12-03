@@ -215,7 +215,7 @@ public class C_Protocol_PNMC_temperature extends C_Protocol_PNMC_ships {
 			                    Double.parseDouble(activities[4]))//
 			            ,activities[0],activities[1]);
 		}
-		if(this.whaleActivitiesList.isEmpty())
+		if(oneWhale.getActivityList().isEmpty())
 		    A_Protocol.event("C_Protocol_PNMC_temperature.whales_initActivity(): ",oneWhale+" has no activity list",
 		            isError);
 		else{
@@ -242,31 +242,36 @@ public class C_Protocol_PNMC_temperature extends C_Protocol_PNMC_ships {
 		switch(groupCode){
 			case "K":// K pair -> 1 male, 1 female
 				otherWhale = whales_createFollower(oneWhale,alterSex,1);
-				if(oneWhale.testMale()) oneWhale.setTarget(otherWhale);
-				else otherWhale.setTarget(oneWhale);
+				if(oneWhale.testMale()) whales_switchLeader(oneWhale,otherWhale);
 				break;
 			case "D":// D group of 4 -> 1 female + 3 males
+				// if tracked whale male, then switch track to female
 				if(oneWhale.testMale()){
 					otherWhale = whales_createFollower(oneWhale,alterSex,0);// female
-					// switch activities between male and female
-					otherWhale.setActivityList(oneWhale.getActivityList());
-					oneWhale.setActivityList(new TreeMap<String,Coordinate>());
-					otherWhale.setDesire(NONE);// no decision process for tracked whales
-					oneWhale.setDesire("");
-
-					oneWhale.setTarget(otherWhale);
-					for(int i = 1; i<3; i++) whales_createFollower(oneWhale,sex,i).setTarget(otherWhale);
+					whales_switchLeader(oneWhale,otherWhale);
+					for(int i = 1; i<3; i++) whales_createFollower(otherWhale,sex,i);
 				}
-				else for(int i = 1; i<4; i++) whales_createFollower(oneWhale,alterSex,i).setTarget(oneWhale);// three
-				                                                                                             // males
+				else for(int i = 1; i<4; i++) whales_createFollower(oneWhale,alterSex,i);// three males
 				break;
 		}
+	}
+	/** Transfer tracked activities and leadership from tagged male to female */
+	protected void whales_switchLeader(C_Megaptera male, C_Megaptera female) {
+		female.setActivityList(male.getActivityList());
+		male.setActivityList(new TreeMap<String,Coordinate>());
+		female.setDesire(NONE);// no decision process for tracked whales
+		male.setDesire("");
+		female.getFollowers().add(male);
+		male.getFollowers().remove(female);
+		female.discardTarget();// Remove former leader as target
+		male.setTarget(female);
 	}
 	protected C_Megaptera whales_createFollower(C_Megaptera oneWhale, String sex, int index) {
 		C_Megaptera otherWhale;
 		otherWhale = new C_Megaptera(oneWhale.retrieveMyId()+"_"+index,sex,"follower");
 		oneWhale.getFollowers().add(otherWhale);
 		otherWhale.setMyHome(oneWhale.getCurrentSoilCell());
+		otherWhale.setTarget(oneWhale);
 		contextualizeNewThingInContainer(otherWhale,(C_SoilCellMarine)oneWhale.getCurrentSoilCell());
 		return otherWhale;
 	}
