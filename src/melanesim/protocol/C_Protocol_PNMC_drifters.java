@@ -58,7 +58,7 @@ public class C_Protocol_PNMC_drifters extends A_Protocol_PNMC {
 						if(cell.getAffinity()<TERRESTRIAL_MIN_AFFINITY){
 							this.contextualizeNewThingInContainer(createPlankton(),cell);
 							// TODO 10.2025 patch pas très robuste
-							if (C_Parameters.PROTOCOL.equals(PNMC_NEKTON)  || C_Parameters.PROTOCOL.equals(PNMC_TEMPERATURE) || C_Parameters.PROTOCOL.equals(PNMC_SHIPS))
+							if (C_Parameters.PROTOCOL.equals(PNMC_NEKTON)  || C_Parameters.PROTOCOL.equals(PNMC_TEMPERATURE) || C_Parameters.PROTOCOL.equals(PNMC_SHIP)|| C_Parameters.PROTOCOL.equals(PNMC_WHALE))
 								this.contextualizeNewThingInContainer(createNekton(), cell);
 							cell.setMyCurrent(new C_StreamCurrent(cell.getAffinity(), i - 1, j - 1));
 							contextualizeNewThingInSpace(cell.getMyCurrent(), i - 1, j - 1);
@@ -74,7 +74,7 @@ public class C_Protocol_PNMC_drifters extends A_Protocol_PNMC {
 		}
 		System.out.println("C_Protocol_PNMC_drifters.init: Population of "+particleCount
 				+" plankton agent(s) created and positioned at the center of each grid cell");
-		if(C_Parameters.PROTOCOL.equals(PNMC_NEKTON)||C_Parameters.PROTOCOL.equals(PNMC_SHIPS))
+		if(C_Parameters.PROTOCOL.equals(PNMC_NEKTON)||C_Parameters.PROTOCOL.equals(PNMC_SHIP)|| C_Parameters.PROTOCOL.equals(PNMC_TEMPERATURE) || C_Parameters.PROTOCOL.equals(PNMC_WHALE))
 			System.out.println("C_Protocol_PNMC_drifters.init: Population of "+particleCount
 					+" micronekton agent(s) created and positioned at the center of each grid cell");
 	}

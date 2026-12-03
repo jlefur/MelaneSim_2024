@@ -49,11 +49,14 @@ public class C_UserPanelMarine extends C_UserPanel implements I_ConstantPNMC {
 			case PNMC_NEKTON :
 				fileName = "icons/titleNecton.gif";
 				break;
-			case PNMC_SHIPS :
+			case PNMC_SHIP :
 				fileName = "icons/titleShips.gif";
 				break;
 			case PNMC_TEMPERATURE :
 				fileName = "icons/titleTemperature.gif";
+				break;
+			case PNMC_WHALE :
+				fileName = "icons/titleWhale.gif";
 				break;
 		}
 		return super.createTitleBlock(fileName);

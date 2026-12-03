@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!-- fileName : parameters.xml -->
-<!-- protocolName : PNMC-ships -->
+<!-- protocolName : PNMC-whale -->
 <parameters>
 
 	<!-- COMMON INTER-PROTOCOLS -->
@@ -9,7 +9,7 @@
 		type="java.lang.String" defaultValue="H" isReadOnly="false"
 		converter="repast.simphony.parameter.StringConverterFactory$StringStringConverter" />
 	<parameter name="TICK_LENGTH_Ucalendar" displayName="0b/ Tick length"
-		type="java.lang.Integer" defaultValue="3" isReadOnly="false"
+		type="java.lang.Integer" defaultValue="6" isReadOnly="false"
 		converter="repast.simphony.parameter.StringConverterFactory$IntConverter" />
 	<parameter name="CELL_WIDTH_Ucm" displayName="0c/ nb centimeters in one pixel (default=exact scale)"
 		type="java.lang.Integer" defaultValue="480743" isReadOnly="false"
@@ -31,7 +31,7 @@
 		
 	<!-- PROTOCOL DEPENDENT -->
 	<parameter name="PROTOCOL" displayName="1a/ _________ PROTOCOL SPECIFIC _________"
-		type="java.lang.String" defaultValue="ocean.PNMC_ships" isReadOnly="true"
+		type="java.lang.String" defaultValue="ocean.PNMC_whale" isReadOnly="true"
 		converter="repast.simphony.parameter.StringConverterFactory$StringStringConverter" />
 	<parameter name="EXCLOS" displayName="1c/ Metapopulation(exclos)"
 		type="boolean" defaultValue="true" isReadOnly="false"
@@ -56,13 +56,14 @@
 </parameters>
 <?xml version="1.0" encoding="UTF-8" ?>
 <!-- fileName : scenario.xml -->
-<!-- protocolName : PNMC_ships -->
+<!-- protocolName : PNMC_whale -->
 <Scenario>
 	<repast.simphony.dataLoader.engine.ClassNameDataLoaderAction context="Map2D" file="repast.simphony.dataLoader.engine.ClassNameDataLoaderAction_0.xml" />
-	<repast.simphony.action.display context="Map2D" file="styles\repast.simphony.action.display_PNMC_ships.xml" />
-<!-- 	<repast.simphony.action.display context="Map2D" file="styles\repast.simphony.action.display_PNMC_nekton.xml" /> -->
-<!-- 	<repast.simphony.action.display context="Map2D" file="styles\repast.simphony.action.display_PNMC_plankton.xml" /> -->
+	<repast.simphony.action.display context="Map2D" file="styles\repast.simphony.action.display_PNMC_whale.xml" />
+	<repast.simphony.action.display context="Map2D" file="styles\repast.simphony.action.display_PNMC_nekton.xml" />
 	<repast.simphony.action.display context="Map2D" file="styles\repast.simphony.action.display_PNMC_energy.xml" />
+	<repast.simphony.action.display context="Map2D" file="styles\repast.simphony.action.display_PNMC_temperature.xml" />
+	<repast.simphony.action.display context="Map2D" file="styles\repast.simphony.action.display_PNMC_plankton.xml" />
 	<repast.simphony.userpanel.ui.DefaultUserPanelDescriptorAction context="Map2D" file="repast.simphony.userpanel.ui.DefaultUserPanelDescriptorAction_marine.xml" />
 	<model.initializer class="presentation.display.C_CustomPanelSetMarine" />
 </Scenario>

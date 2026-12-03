@@ -13,11 +13,11 @@ import thing.ground.I_Container;
 
 /** Various types of ships navigating within the landscape
  * @author J.Le Fur 10.2025 */
-public class C_Protocol_PNMC_ships extends C_Protocol_PNMC_nekton {
+public class C_Protocol_PNMC_ship extends C_Protocol_PNMC_nekton {
 	//
 	// CONSTRUCTOR
 	//
-	public C_Protocol_PNMC_ships(Context<Object> ctxt) { super(ctxt); }
+	public C_Protocol_PNMC_ship(Context<Object> ctxt) { super(ctxt); }
 	//
 	// SPECIFIC METHODS
 	//
@@ -52,7 +52,7 @@ public class C_Protocol_PNMC_ships extends C_Protocol_PNMC_nekton {
 			this.contextualizeNewThingInContainer(cargo,(I_Container)cargo.getTarget());
 			cargo.setNewTarget();
 		}
-		System.out.println("C_Protocol_PNMC_ships.init: Population of "+CARGO_POPULATION
+		System.out.println("C_Protocol_PNMC_ship.init: Population of "+CARGO_POPULATION
 		        +" cargo ship(s) created and positioned");
 	}
 }

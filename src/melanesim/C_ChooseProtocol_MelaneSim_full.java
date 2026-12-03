@@ -19,7 +19,7 @@ import data.constants.I_ConstantPNMC;
 import repast.simphony.runtime.RepastMain;
 
 /** Display buttons to select one of SimMasto protocols, then split xml file to set the protocol<br>
- * Mboup, 2014, rev. Le Fur, 2018, 2024<br>
+ * Mboup, 2014, rev. Le Fur, 2018, 2024, chatGPT 2026<br>
  * <br>
  * 1.-PNMC_drifters: particles moved by surface currents<br>
  * 2.-PNMC_plancton: particles moved by surface currents<br>
@@ -34,6 +34,7 @@ public class C_ChooseProtocol_MelaneSim_full extends C_ChooseProtocol_Rodents im
 	private JPanel pnmc_nektonBox = new JPanel();
 	private JPanel pnmc_temperatureBox = new JPanel();
 	private JPanel pnmc_shipBox = new JPanel();
+	private JPanel pnmc_whaleBox = new JPanel();
 
 	public static void main(String[] args) { new C_ChooseProtocol_MelaneSim_full(); }
 	public C_ChooseProtocol_MelaneSim_full() {
@@ -61,14 +62,19 @@ public class C_ChooseProtocol_MelaneSim_full extends C_ChooseProtocol_Rodents im
 		this.panel.add(pnmc_nektonBox);
 
 		pnmc_shipBox.setLayout(new BoxLayout(pnmc_shipBox,BoxLayout.X_AXIS));
-		pnmc_shipBox.setBorder(BorderFactory.createTitledBorder("ships activities within the domain"));
-		this.pnmc_shipBox.add(addImageButton("icons/titleShips.gif","PNMC4-ships"));
+		pnmc_shipBox.setBorder(BorderFactory.createTitledBorder("ship activities within the domain"));
+		this.pnmc_shipBox.add(addImageButton("icons/titleShips.gif","PNMC4-ship"));
 		this.panel.add(pnmc_shipBox);
 
 		pnmc_temperatureBox.setLayout(new BoxLayout(pnmc_temperatureBox,BoxLayout.X_AXIS));
 		pnmc_temperatureBox.setBorder(BorderFactory.createTitledBorder("+Sea surface temperature"));
 		this.pnmc_temperatureBox.add(addImageButton("icons/titleTemperature.gif","PNMC5-temperature"));
 		this.panel.add(pnmc_temperatureBox);
+		
+		pnmc_whaleBox.setLayout(new BoxLayout(pnmc_whaleBox,BoxLayout.X_AXIS));
+		pnmc_whaleBox.setBorder(BorderFactory.createTitledBorder("whale population"));
+		this.pnmc_whaleBox.add(addImageButton("icons/titleWhale.gif","PNMC6-whale"));
+		this.panel.add(pnmc_whaleBox);
 
 		this.pack();
 		this.setVisible(true);

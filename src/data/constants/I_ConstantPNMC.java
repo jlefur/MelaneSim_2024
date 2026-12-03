@@ -15,9 +15,10 @@ public interface I_ConstantPNMC extends I_ConstantString {
 	public static final String PNMC_PLANKTON = "ocean.PNMC_plankton"; // MELANESIM PROTOCOL NAMES - used in context
 	                                                                  // creator
 	public static final String PNMC_NEKTON = "ocean.PNMC_nekton"; // MELANESIM PROTOCOL NAMES - used in context creator
+	public static final String PNMC_WHALE = "ocean.PNMC_whale"; // MELANESIM PROTOCOL NAMES - used in
 	public static final String PNMC_TEMPERATURE = "ocean.PNMC_temperature"; // MELANESIM PROTOCOL NAMES - used in
 	                                                                        // context creator
-	public static final String PNMC_SHIPS = "ocean.PNMC_ships"; // MELANESIM PROTOCOL NAMES - used in context creator
+	public static final String PNMC_SHIP = "ocean.PNMC_ship"; // MELANESIM PROTOCOL NAMES - used in context creator
 	public final String energyGridvalues = "valueEnergyGrid";// used to display energy
 	public final String NEKTON_GRID = "nektonGrid";// used to display nekton abundance
 	public final String PLANKTON_GRID = "planktonGrid";// used to display plankton abundance

@@ -93,6 +93,7 @@ public class C_Style2dAffinityType implements ValueLayerStyleOGL, I_ConstantNume
 		colorMap.put(7,new Color(241,229,213));// lagon
 		colorMap.put(TERRESTRIAL_MIN_AFFINITY,new Color(58,124,76));// terre
 		colorMap.put(BLACK_MAP_COLOR,new Color(0,0,0));
+		colorMap.put(TRACKED_WHALE_COLOR,Color.CYAN);
 		colorMap.put(10,new Color(0,0,0));
 		colorMap.put(11,Color.red);// spot most occupied cells, @see A_Protocol_PNMC#haltSimulation()
 		return colorMap;

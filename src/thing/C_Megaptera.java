@@ -22,7 +22,7 @@ public class C_Megaptera extends A_Amniote implements I_MarineActor, I_ConstantP
 	//
 	private TreeMap<String,Coordinate> activityList = new TreeMap<String,Coordinate>();
 	private TreeSet<C_Megaptera> followers = new TreeSet<C_Megaptera>();
-	protected static GridValueLayer MyvalueLayer;
+	//protected static GridValueLayer MyvalueLayer;
 	//
 	// CONSTRUCTOR
 	//
@@ -112,9 +112,6 @@ public class C_Megaptera extends A_Amniote implements I_MarineActor, I_ConstantP
 		// this.target = null;// continue anyway
 		// } // else target is already null
 	}
-	/** Declare the temperature valueLayer
-	 * @author JLF 07.2026 */
-	public static void init(GridValueLayer valueLayer) { MyvalueLayer = valueLayer; }
 	public void addActivityList(Coordinate location, String date, String time) {
 		String iMonth = date.substring(3,5);
 		String iDay = date.substring(0,2);
@@ -145,9 +142,7 @@ public class C_Megaptera extends A_Amniote implements I_MarineActor, I_ConstantP
 					A_VisibleAgent.myLandscape.moveToLocation(this,target);
 					A_VisibleAgent.myLandscape.translate(this,new Coordinate(.01,.01));// Position whale in its cell
 					this.setTarget((C_SoilCellMarine)A_VisibleAgent.myLandscape.getGrid()[targetX][targetY]);
-					C_Megaptera.MyvalueLayer.set(BLACK_MAP_COLOR,this.currentSoilCell.retrieveLineNo(),
-					        this.currentSoilCell.retrieveColNo());
-					A_VisibleAgent.myLandscape.getValueLayer().set(BLACK_MAP_COLOR,this.currentSoilCell
+					A_VisibleAgent.myLandscape.getValueLayer().set(TRACKED_WHALE_COLOR,this.currentSoilCell
 					        .retrieveLineNo(),this.currentSoilCell.retrieveColNo());
 					this.computeMaxDispersalDistance_Umeter();
 				}
