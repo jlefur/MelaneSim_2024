@@ -93,7 +93,7 @@ public class C_Style2dAffinityType implements ValueLayerStyleOGL, I_ConstantNume
 		colorMap.put(7,new Color(241,229,213));// lagon
 		colorMap.put(TERRESTRIAL_MIN_AFFINITY,new Color(58,124,76));// terre
 		colorMap.put(BLACK_MAP_COLOR,new Color(0,0,0));
-		colorMap.put(TRACKED_WHALE_COLOR,Color.CYAN);
+		colorMap.put(TRACKED_WHALE_COLOR,new Color(112,48,160));
 		colorMap.put(10,new Color(0,0,0));
 		colorMap.put(11,Color.red);// spot most occupied cells, @see A_Protocol_PNMC#haltSimulation()
 		return colorMap;
@@ -102,7 +102,7 @@ public class C_Style2dAffinityType implements ValueLayerStyleOGL, I_ConstantNume
 	public Map<Integer,Color> colorMapDodel2(Map<Integer,Color> colorMap) {
 		colorMap = new HashMap<Integer,Color>();
 		// R G B red green blue
-		colorMap.put(0,new Color(128,128,128)); // �Road
+		colorMap.put(0,new Color(128,128,128)); // Road
 		colorMap.put(1,new Color(193,138,108)); // Track
 		colorMap.put(2,new Color(243,240,233)); // Street
 		colorMap.put(3,new Color(0,0,0)); // wall

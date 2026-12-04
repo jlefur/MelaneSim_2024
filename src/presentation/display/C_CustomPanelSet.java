@@ -133,7 +133,7 @@ public class C_CustomPanelSet implements IAction, ModelInitializer {
 		// POPULATION jlf 2025
 		if(A_Protocol.inspectorPopulation!=null){
 			this.populationMap = C_InspectorPopulation.getPopulationBySpecies();
-			// Provide an energy curve for each type or organism
+			// Provide a population curve for each type or organism
 			for(String key:this.populationMap.keySet()){
 				if(!key.contains("SoilCell") && !key.contains("LandPlot")){
 					// if species not yet registered, create the XYSerie

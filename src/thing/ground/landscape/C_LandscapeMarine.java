@@ -4,7 +4,6 @@ package thing.ground.landscape;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.TreeMap;
-import java.util.TreeSet;
 
 import org.locationtech.jts.geom.Coordinate;
 
@@ -54,8 +53,6 @@ public class C_LandscapeMarine extends C_Landscape implements I_ConstantPNMC {
 	//
 	// OVERRIDEN METHODS
 	//
-	@Override
-	public void resetCellsColor() {}
 	@Override
 	/** Remove plankton (and nekton) only washed along the shores JLF 2024, 2026<br>
 	 * animals tracked closed to the shores are not concerned */
