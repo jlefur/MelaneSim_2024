@@ -55,7 +55,7 @@ public class C_Protocol_PNMC_whale extends C_Protocol_PNMC_temperature {
 		super.initFixedParameters();
 	}
 	@Override
-	public void initCalendar() { protocolCalendar.set(2021,Calendar.JULY,05); }// for whale development
+	public void initCalendar() { protocolCalendar.set(2021,Calendar.JULY,16); }// for whale development
 	@Override
 	/** Specifically manage whales entering or leaving domain */
 	public void step_Utick() {
@@ -74,17 +74,17 @@ public class C_Protocol_PNMC_whale extends C_Protocol_PNMC_temperature {
 			if(oneWhale.hasEnteredDomain){
 				this.whalesOutOfDomain.remove(oneWhale);
 				this.contextualizeNewThingInContainer(oneWhale,oneWhale.retrieveMyHome());
-				// if(C_Parameters.VERBOSE)
-				A_Protocol.event("C_Protocol_PNMC_whale.step_Utick()",oneWhale.toString()+" has ENTERED domain",
-				        isNotError);
+				if(C_Parameters.VERBOSE)
+				    A_Protocol.event("C_Protocol_PNMC_whale.step_Utick()",oneWhale.toString()+" has ENTERED domain",
+				            isNotError);
 				for(C_Megaptera follower:oneWhale.getFollowers()) //
 				    if(this.whalesOutOfDomain.remove(follower)){
 					    follower.hasEnteredDomain = true;
 					    follower.hasLeftDomain = false;
 					    this.contextualizeNewThingInContainer(follower,follower.retrieveMyHome());
-					    // if(C_Parameters.VERBOSE)
-					    A_Protocol.event("C_Protocol_PNMC_whale.step_Utick()",follower.toString()+" has ENTERED domain",
-					            isNotError);
+					    if(C_Parameters.VERBOSE)
+					        A_Protocol.event("C_Protocol_PNMC_whale.step_Utick()",follower.toString()
+					                +" has ENTERED domain",isNotError);
 				    }
 				oneWhale.hasEnteredDomain = false;
 				oneWhale.setEnergy_Ukcal(WHALE_ENERGY_Ukcal);
@@ -94,7 +94,9 @@ public class C_Protocol_PNMC_whale extends C_Protocol_PNMC_temperature {
 	}
 	protected void whales_checkLeavingWorld(C_Megaptera oneWhale) {
 		if(oneWhale.hasLeftDomain && !this.whalesOutOfDomain.contains(oneWhale)){
-			A_Protocol.event("C_Protocol_PNMC_whale.step_Utick()",oneWhale.toString()+" has left domain",isNotError);
+			if(C_Parameters.VERBOSE)
+			    A_Protocol.event("C_Protocol_PNMC_whale.step_Utick()",oneWhale.toString()+" has left domain",
+			            isNotError);
 			I_Container currentCell;// temp variable
 			currentCell = oneWhale.getCurrentSoilCell();
 			currentCell.agentLeaving((I_SituatedThing)oneWhale);
@@ -111,9 +113,7 @@ public class C_Protocol_PNMC_whale extends C_Protocol_PNMC_temperature {
 		}
 	}
 	@Override
-	/** Read monthly sea surface temperature raster, map values (19-30.5°C) to colormap indices 1-12, mask terrestrial
-	 * cells DATE EVENT X Y EVENT VALUES_1 VALUES_2 VALUES_3 17/07/2021 168.063 -23.406 Megaptera 2018-34350 F:J 00:13
-	 * 09/11/2016 -14.431 16.4853 Human H0101_Ismaïla_S M:33:FALSE */
+	/** Manage Whale events */
 	public void manageOneEvent(C_Event event) {
 		// Convert coordinates from degree to cell if any
 		Coordinate coordinateCell_Ucs = null;
@@ -129,7 +129,8 @@ public class C_Protocol_PNMC_whale extends C_Protocol_PNMC_temperature {
 			switch(event.type){
 				case WHALE_EVENT:
 					String[] whaleData = event.value2.split(EVENT_VALUE2_FIELD_SEPARATOR);
-					C_Megaptera oneWhale = new C_Megaptera(event.value1,whaleData[0],"tagged");
+					String groupCode = whaleData[1];
+					C_Megaptera oneWhale = new C_Megaptera(event.value1,whaleData[0],"tagged-"+groupCode);
 					// oneWhale.seta_Tag(true);
 					C_SoilCellMarine homeCell = (C_SoilCellMarine)this.landscape
 					        .getGrid()[event.whereX_Ucell][event.whereY_Ucell];
@@ -139,10 +140,8 @@ public class C_Protocol_PNMC_whale extends C_Protocol_PNMC_temperature {
 					    A_Protocol.event("C_Protocol_PNMC_whale.step_Utick()",oneWhale.toString()+" has ENTERED domain",
 					            isNotError);
 					this.whales_initActivity(oneWhale);
-					String groupCode = whaleData[1];
 					whales_manageFollowersGroups(oneWhale,groupCode);
 					break;
-
 			}
 		}
 		super.manageOneEvent(event);
@@ -186,8 +185,8 @@ public class C_Protocol_PNMC_whale extends C_Protocol_PNMC_temperature {
 				// if tracked whale male, then switch track to female
 				if(oneWhale.testMale()){
 					otherWhale = whales_createFollower(oneWhale,alterSex,0);// female
-					whales_switchLeader(oneWhale,otherWhale);
 					for(int i = 1; i<3; i++) whales_createFollower(otherWhale,sex,i);
+					whales_switchLeader(oneWhale,otherWhale);
 				}
 				else for(int i = 1; i<4; i++) whales_createFollower(oneWhale,alterSex,i);// three males
 				break;
@@ -197,8 +196,8 @@ public class C_Protocol_PNMC_whale extends C_Protocol_PNMC_temperature {
 				// if tracked whale male, then switch track to female
 				if(oneWhale.testMale()){
 					otherWhale = whales_createFollower(oneWhale,alterSex,0);// female
-					whales_switchLeader(oneWhale,otherWhale);
 					for(int i = 1; i<2; i++) whales_createFollower(otherWhale,sex,i);
+					whales_switchLeader(oneWhale,otherWhale);
 				}
 				else for(int i = 1; i<3; i++) whales_createFollower(oneWhale,alterSex,i);// two males
 				break;
@@ -209,8 +208,8 @@ public class C_Protocol_PNMC_whale extends C_Protocol_PNMC_temperature {
 				// if tracked whale male, then switch track to female
 				if(oneWhale.testMale()){
 					otherWhale = whales_createFollower(oneWhale,alterSex,0);// female
-					whales_switchLeader(oneWhale,otherWhale);
 					for(int i = 1; i<2; i++) whales_createFollower(otherWhale,sex,i);
+					whales_switchLeader(oneWhale,otherWhale);
 				}
 				else for(int i = 1; i<3; i++) whales_createFollower(oneWhale,alterSex,i);// two males
 				// create calf
@@ -233,20 +232,23 @@ public class C_Protocol_PNMC_whale extends C_Protocol_PNMC_temperature {
 		male.setDesire("");
 		female.getFollowers().add(male);
 		male.getFollowers().remove(female);
-		female.discardTarget();// Remove former leader as target
+		female.setTarget(null);// Remove former leader as target
 		male.setTarget(female);
+		female.setMyName(female.retrieveMyName()+"_switched");
+		male.setMyName(male.retrieveMyName()+"_switched");
 	}
 	/** index == 999 means calf */
 	protected C_Megaptera whales_createFollower(C_Megaptera oneWhale, String sex, int index) {
 		C_Megaptera otherWhale;
-
 		if(index==999) otherWhale = new C_Megaptera(oneWhale.retrieveMyId()+"_"+index,sex,"follower");// Create calf
 		else otherWhale = new C_Megaptera(oneWhale.retrieveMyId()+"_"+index,sex,"follower");
+		// configure otherWhale
 		oneWhale.getFollowers().add(otherWhale);
 		otherWhale.setMyHome(oneWhale.getCurrentSoilCell());
 		otherWhale.setTarget(oneWhale);
 		contextualizeNewThingInContainer(otherWhale,(C_SoilCellMarine)oneWhale.getCurrentSoilCell());
-		if(index==999){// set calf age
+		// set calf age
+		if(index==999){
 			otherWhale.setAge_Uday(DEFAULT_CALF_AGE_Uday);
 			otherWhale.setSexualMature(false);
 		}

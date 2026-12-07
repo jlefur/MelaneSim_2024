@@ -32,7 +32,7 @@ public class C_Megaptera extends A_Amniote implements I_MarineActor, I_ConstantP
 	}
 	public C_Megaptera(String myID,String sex,String tagged) {
 		this(new C_GenomeMegaptera());
-		this.setMyName("whale."+sex+"-"+tagged+NAMES_SEPARATOR+myID);
+		this.setMyName(sex+"-"+tagged+NAMES_SEPARATOR+myID);
 		if(sex.equals("M")) this.setMale(true);
 		else this.setMale(false);
 		this.setAge_Uday(4380.);// 12 years TODO jlf 06.2026 number in source age at creation adult whales
@@ -42,8 +42,14 @@ public class C_Megaptera extends A_Amniote implements I_MarineActor, I_ConstantP
 	//
 	// OVERRIDEN METHODS
 	//
-	/** Do nothing */
 	@Override
+	/** To avoid probe's bug */
+	public boolean isArrived() {
+		if(this.hasLeftDomain) return true;
+		else return super.isArrived(this.speed_UmeterByTick);
+	}
+	@Override
+	/** Do nothing */
 	protected boolean processTarget() {
 		this.actionWander();
 		return true;

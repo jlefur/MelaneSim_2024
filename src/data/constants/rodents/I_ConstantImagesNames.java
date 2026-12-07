@@ -12,11 +12,15 @@ public interface I_ConstantImagesNames {
 	public static final String MICRONEKTON_ICON = "../NEKTON";
 	public static final String SHIP_CARGO_NORTHWARD_ICON = "../SHIP_CARGO_NORTHWARD";
 	public static final String SHIP_CARGO_SOUTHWARD_ICON = "../SHIP_CARGO_SOUTHWARD";
-	public static final String WHALE_MALE_ICON = "../whaleMale";
-	public static final String WHALE_FEMALE_ICON = "../whaleFemale";
-	public static final String WHALE_MALE_TAGGED_ICON = "../whaleMaleTagged";
-	public static final String WHALE_FEMALE_TAGGED_ICON = "../whaleFemaleTagged";
-	public static final String WHALE_CALF_ICON = "../whaleCalf";
+	public static final String WHALE_MALE_ICON = "../whales/whaleMale";
+	public static final String WHALE_FEMALE_ICON = "../whales/whaleFemale";
+	public static final String WHALE_MALE_TAGGED_ICON = "../whales/whaleMaleTagged";
+	public static final String WHALE_FEMALE_TAGGED_ICON = "../whales/whaleFemaleTagged";
+	public static final String WHALE_MALE_SWITCHED_ICON = "../whales/whaleMale_switched";
+	public static final String WHALE_FEMALE_SWITCHED_ICON = "../whales/whaleFemale_switched";
+	public static final String WHALE_MALE_TAGGED_SWITCHED_ICON = "../whales/whaleMaleTagged_switched";
+	public static final String WHALE_FEMALE_TAGGED_SWITCHED_ICON = "../whales/whaleFemaleTagged_switched";
+	public static final String WHALE_CALF_ICON = "../whales/whaleCalf";
 	// PNMC - surface current direction	
 	public static final String NORTH_ICON = "../arrows/NORTH";
 	public static final String NORTH_EAST_ICON = "../arrows/NORTH_EAST";

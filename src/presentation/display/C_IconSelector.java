@@ -112,17 +112,18 @@ public class C_IconSelector implements I_ConstantStringRodents, I_ConstantPNMC, 
 			if(((C_Ship_cargo)agent).getDestination().equals("NORTH")) return SHIP_CARGO_NORTHWARD_ICON;
 			else return SHIP_CARGO_SOUTHWARD_ICON;
 		}
-		else if(agent instanceof C_Megaptera){
-			C_Megaptera whale = (C_Megaptera)agent;
+		else if(agent instanceof C_Megaptera whale){
 			if(!whale.isSexualMature()) return WHALE_CALF_ICON;
-			else if(whale.retrieveMyName().contains("tagged")){
-				if(whale.testMale()) return WHALE_MALE_TAGGED_ICON;
-				else return WHALE_FEMALE_TAGGED_ICON;
-			}
-			else{
-				if(whale.testMale()) return WHALE_MALE_ICON;
-				else return WHALE_FEMALE_ICON;
-			}
+
+			String name = whale.retrieveMyName();
+			boolean tagged = name.contains("tagged");
+			boolean switched = name.contains("switched");
+			boolean male = whale.testMale();
+
+			if(tagged && male) return switched?WHALE_MALE_TAGGED_SWITCHED_ICON:WHALE_MALE_TAGGED_ICON;
+			if(tagged && !male) return switched?WHALE_FEMALE_TAGGED_SWITCHED_ICON:WHALE_FEMALE_TAGGED_ICON;
+			if(male) return switched?WHALE_MALE_SWITCHED_ICON:WHALE_MALE_ICON;
+			return switched?WHALE_FEMALE_SWITCHED_ICON:WHALE_FEMALE_ICON;
 		}
 		else return TAGGED;// problem
 	}

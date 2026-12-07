@@ -69,6 +69,10 @@ public class C_StyleAgent implements StyleOGL2D<I_SituatedThing>, I_ConstantStri
 		factory.registerImage(MICRONEKTON_ICON,selectImg.loadImage(MICRONEKTON_ICON));
 		factory.registerImage(SHIP_CARGO_NORTHWARD_ICON,selectImg.loadImage(SHIP_CARGO_NORTHWARD_ICON));
 		factory.registerImage(SHIP_CARGO_SOUTHWARD_ICON,selectImg.loadImage(SHIP_CARGO_SOUTHWARD_ICON));
+		factory.registerImage(WHALE_MALE_SWITCHED_ICON,selectImg.loadImage(WHALE_MALE_SWITCHED_ICON));
+		factory.registerImage(WHALE_FEMALE_SWITCHED_ICON,selectImg.loadImage(WHALE_FEMALE_SWITCHED_ICON));
+		factory.registerImage(WHALE_MALE_TAGGED_SWITCHED_ICON,selectImg.loadImage(WHALE_MALE_TAGGED_SWITCHED_ICON));
+		factory.registerImage(WHALE_FEMALE_TAGGED_SWITCHED_ICON,selectImg.loadImage(WHALE_FEMALE_TAGGED_SWITCHED_ICON));
 		factory.registerImage(WHALE_MALE_ICON,selectImg.loadImage(WHALE_MALE_ICON));
 		factory.registerImage(WHALE_FEMALE_ICON,selectImg.loadImage(WHALE_FEMALE_ICON));
 		factory.registerImage(WHALE_MALE_TAGGED_ICON,selectImg.loadImage(WHALE_MALE_TAGGED_ICON));
@@ -399,6 +403,7 @@ public class C_StyleAgent implements StyleOGL2D<I_SituatedThing>, I_ConstantStri
 
 	public String getLabel(I_SituatedThing object) {
 		if(C_Parameters.VERBOSE){
+			if(object instanceof C_Megaptera) return object.retrieveMyName()+" -> "+((A_Animal)object).getCell1Target();
 			if(object instanceof A_Animal) return ((A_NDS)object).retrieveId()+"/"+((A_Animal)object).getCell1Target();
 			if(object instanceof A_NDS) return ((A_NDS)object).retrieveId();
 			else return null;

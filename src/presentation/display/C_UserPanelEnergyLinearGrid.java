@@ -49,7 +49,7 @@ public class C_UserPanelEnergyLinearGrid extends JPanel implements I_ConstantIma
 
 	private static final long serialVersionUID = 1L;
 	// ---- Réglages linéaires ----
-	private static final double MIN = 0.25, MAX = 10.00;
+	private static final double MIN = 0.01, MAX = 10.00;
 	private static final File CSV_FILE = new File("energy_scales.csv");
 	private static final int ROWS = 3, COLS = 5; // <-- change ici si tu veux une autre grille
 

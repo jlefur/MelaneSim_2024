@@ -182,7 +182,7 @@ public abstract class A_Protocol implements I_Protocol, I_ConstantString, I_Cons
 				if(C_Parameters.VERBOSE)
 				    A_Protocol.event("A_Protocol.updateUniverseFromChrono","CHRONOGRAM event: "+nbEvents+" "
 				            +" event(s) read of type(s) "+eventTypes,isNotError);
-				this.landscape.resetCellsColor();
+				//this.landscape.resetCellsColor();
 			}
 		}
 	}
