@@ -44,6 +44,11 @@ public class C_Megaptera extends A_Amniote implements I_MarineActor, I_ConstantP
 	//
 	@Override
 	/** To avoid probe's bug */
+	protected boolean isArrived(double speed) {
+		if(this.hasLeftDomain) return true;
+		else return super.isArrived(this.speed_UmeterByTick);	}
+	@Override
+	/** To avoid probe's bug */
 	public boolean isArrived() {
 		if(this.hasLeftDomain) return true;
 		else return super.isArrived(this.speed_UmeterByTick);
