@@ -299,6 +299,7 @@ public class C_UserPanel extends JPanel implements UserPanelCreator, I_ConstantS
 			case PNMC_DRIFTERS :
 			case PNMC_PLANKTON :
 			case PNMC_NEKTON :
+			case PNMC_WHALE :
 				return true;
 			default :
 				return false;
