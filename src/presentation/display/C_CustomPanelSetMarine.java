@@ -1,13 +1,13 @@
 package presentation.display;
 
-import java.awt.Color;
 import java.awt.BasicStroke;
-import org.jfree.chart.renderer.xy.XYLineAndShapeRenderer;
+import java.awt.Color;
+
 import org.jfree.chart.plot.XYPlot;
+import org.jfree.chart.renderer.xy.XYLineAndShapeRenderer;
 
 import presentation.epiphyte.C_InspectorPopulationMarine;
 import repast.simphony.engine.environment.RunState;
-import repast.simphony.essentials.RepastEssentials;
 
 /** Initialise la simulation avec des onglets "programmables"
  * @author JLF 2024 */
@@ -53,8 +53,8 @@ public class C_CustomPanelSetMarine extends C_CustomPanelSet {
 		
 		plot = curveDispersal.getChart().getChartPanel().getChart().getXYPlot();
 		
-		((XYLineAndShapeRenderer)plot.getRenderer()).setDrawSeriesLineAsPath(true);
 		// shape of the curves
+		((XYLineAndShapeRenderer)plot.getRenderer()).setDrawSeriesLineAsPath(true);
 		BasicStroke meanStroke = new BasicStroke(1.f);
 		BasicStroke maxStroke = new BasicStroke(1.f,BasicStroke.CAP_BUTT,BasicStroke.JOIN_ROUND,10.0f,new float[]{7.0f,
 		        6.0f},0.0f);
@@ -85,19 +85,19 @@ public class C_CustomPanelSetMarine extends C_CustomPanelSet {
 	/** Update each series with the corresponding data */
 	public void execute() {
 		super.execute();
-		// curvePopSize.getChart().setData("Plankton ExportImport", RepastEssentials.GetTickCount(),
+		// curvePopSize.getChart().setData("Plankton ExportImport", this.date_Ums,
 		// C_InspectorPopulationMarine.planktonExport);
-		curveDispersal.getChart().setData("Plankton Mean Dispersal",RepastEssentials.GetTickCount(),
+		curveDispersal.getChart().setData("Plankton Mean Dispersal",this.date_Ums,
 		        C_InspectorPopulationMarine.meanDispersalPlankton);
-		curveDispersal.getChart().setData("Plankton Max Dispersal",RepastEssentials.GetTickCount(),
+		curveDispersal.getChart().setData("Plankton Max Dispersal",this.date_Ums,
 		        C_InspectorPopulationMarine.maxDispersalPlankton);
-		curveDispersal.getChart().setData("Nekton Mean Dispersal",RepastEssentials.GetTickCount(),
+		curveDispersal.getChart().setData("Nekton Mean Dispersal",this.date_Ums,
 		        C_InspectorPopulationMarine.meanDispersalNekton);
-		curveDispersal.getChart().setData("Nekton Max Dispersal",RepastEssentials.GetTickCount(),
+		curveDispersal.getChart().setData("Nekton Max Dispersal",this.date_Ums,
 		        C_InspectorPopulationMarine.maxDispersalNekton);
-		curveDispersal.getChart().setData("Megaptera Mean Dispersal",RepastEssentials.GetTickCount(),
+		curveDispersal.getChart().setData("Megaptera Mean Dispersal",this.date_Ums,
 		        C_InspectorPopulationMarine.meanDispersalMegaptera);
-		curveDispersal.getChart().setData("Megaptera Max Dispersal",RepastEssentials.GetTickCount(),
+		curveDispersal.getChart().setData("Megaptera Max Dispersal",this.date_Ums,
 		        C_InspectorPopulationMarine.maxDispersalMegaptera);
 	}
 }

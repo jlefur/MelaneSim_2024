@@ -164,55 +164,55 @@ public class C_CustomPanelSet_Rodent extends C_CustomPanelSet {
 
 		// BURROWS
 		/*
-		 * if (burrowInspector != null) curvePopSize.getChart().setData("WanderingRodents", RepastEssentials.GetTickCount(),
+		 * if (burrowInspector != null) curvePopSize.getChart().setData("WanderingRodents", this.date_Ums,
 		 * burrowInspector .getWanderingRodents_Upercent() * C_InspectorPopulation.rodentList.size());
 		 */
 		// POPULATION DISPLAY
-		curvePopSize.getChart().setData("PopMales", RepastEssentials.GetTickCount(), C_InspectorPopulationRodent
+		curvePopSize.getChart().setData("PopMales", this.date_Ums, C_InspectorPopulationRodent
 				.getNbMales());
-		curvePopSize.getChart().setData("PopFemales", RepastEssentials.GetTickCount(), C_InspectorPopulationRodent
+		curvePopSize.getChart().setData("PopFemales", this.date_Ums, C_InspectorPopulationRodent
 				.getNbFemales());
 
 		// DISPERSAL DISPLAY
-		curveDispersal.getChart().setData("MaxFemaleDispersal", RepastEssentials.GetTickCount(), ((C_InspectorPopulationRodent) populationInspector)
+		curveDispersal.getChart().setData("MaxFemaleDispersal", this.date_Ums, ((C_InspectorPopulationRodent) populationInspector)
 				.getMaxFemaleDispersal());
-		curveDispersal.getChart().setData("MaxMaleDispersal", RepastEssentials.GetTickCount(), ((C_InspectorPopulationRodent) populationInspector)
+		curveDispersal.getChart().setData("MaxMaleDispersal", this.date_Ums, ((C_InspectorPopulationRodent) populationInspector)
 				.getMaxMaleDispersal());
-		curveDispersal.getChart().setData("MeanMaleDispersal", RepastEssentials.GetTickCount(), ((C_InspectorPopulationRodent) populationInspector)
+		curveDispersal.getChart().setData("MeanMaleDispersal", this.date_Ums, ((C_InspectorPopulationRodent) populationInspector)
 				.getMeanMaleDispersal());
-		curveDispersal.getChart().setData("MeanFemaleDispersal", RepastEssentials.GetTickCount(), ((C_InspectorPopulationRodent) populationInspector)
+		curveDispersal.getChart().setData("MeanFemaleDispersal", this.date_Ums, ((C_InspectorPopulationRodent) populationInspector)
 				.getMeanFemaleDispersal());
 
 		// TRANSPORTATION
 		if (transportationInspector != null)
-			curvePopSize.getChart().setData("LoadedRodents(x10)", RepastEssentials.GetTickCount(),
+			curvePopSize.getChart().setData("LoadedRodents(x10)", this.date_Ums,
 					transportationInspector.getCarriersLoad_Urodent() * 10);
 		// HYBRIDIZATION IN POPULATION DISPLAY
 		if (hybridInspector != null) {
-			curvePopSize.getChart().setData("Hybrids", RepastEssentials.GetTickCount(), hybridInspector.getNbHybrids());
-			curvePopSize.getChart().setData("M.ery", RepastEssentials.GetTickCount(), hybridInspector.getNbEry());
-			curvePopSize.getChart().setData("M.laz", RepastEssentials.GetTickCount(), hybridInspector.getNbLazarus());
-			curvePopSize.getChart().setData("M.nat", RepastEssentials.GetTickCount(), hybridInspector.getNbNat());
+			curvePopSize.getChart().setData("Hybrids", this.date_Ums, hybridInspector.getNbHybrids());
+			curvePopSize.getChart().setData("M.ery", this.date_Ums, hybridInspector.getNbEry());
+			curvePopSize.getChart().setData("M.laz", this.date_Ums, hybridInspector.getNbLazarus());
+			curvePopSize.getChart().setData("M.nat", this.date_Ums, hybridInspector.getNbNat());
 		}
 		// CMR DISPLAY
 		if (C_InspectorCMR != null) {
-			curvePopSize.getChart().setData("MNA", RepastEssentials.GetTickCount(), C_InspectorCMR.getCurrentMNA());
-			curvePopSize.getChart().setData("TrapSystem", RepastEssentials.GetTickCount(), C_InspectorCMR
+			curvePopSize.getChart().setData("MNA", this.date_Ums, C_InspectorCMR.getCurrentMNA());
+			curvePopSize.getChart().setData("TrapSystem", this.date_Ums, C_InspectorCMR
 					.getTrapAreaPopulation_Urodent());
-			curveDispersal.getChart().setData("DRS", RepastEssentials.GetTickCount(), C_InspectorCMR.getCurrentDRS());
-			curveDispersal.getChart().setData("DMR", RepastEssentials.GetTickCount(), C_InspectorCMR.getCurrentDMR());
+			curveDispersal.getChart().setData("DRS", this.date_Ums, C_InspectorCMR.getCurrentDRS());
+			curveDispersal.getChart().setData("DMR", this.date_Ums, C_InspectorCMR.getCurrentDMR());
 		}
 		// FIS DISPLAY
 		if (geneticInspector != null)
-			curveFIS.getChart().setData("Fixation Index", RepastEssentials.GetTickCount(), geneticInspector
+			curveFIS.getChart().setData("Fixation Index", this.date_Ums, geneticInspector
 					.getFixationIndex());
 		// RATES DISPLAY
-		curveRates.getChart().setData("Birth", RepastEssentials.GetTickCount(), ((double) ((C_InspectorPopulationRodent) populationInspector).getBirthRatio()
+		curveRates.getChart().setData("Birth", this.date_Ums, ((double) ((C_InspectorPopulationRodent) populationInspector).getBirthRatio()
 				* 100));
-		curveRates.getChart().setData("Death", RepastEssentials.GetTickCount(), ((double) ((C_InspectorPopulationRodent) populationInspector).getDeathRatio()
+		curveRates.getChart().setData("Death", this.date_Ums, ((double) ((C_InspectorPopulationRodent) populationInspector).getDeathRatio()
 				* 100));
 		// if (burrowInspector != null)
-		// curveRates.getChart().setData("WanderingRodents", RepastEssentials.GetTickCount(), burrowInspector
+		// curveRates.getChart().setData("WanderingRodents", this.date_Ums, burrowInspector
 		// .getWanderingRodents_Upercent() * 100);
 		// CITIES BARS DISPLAY (RODENTS & CARRIERS BY CITY)
 		if (transportationInspector != null) {/*
@@ -231,37 +231,37 @@ public class C_CustomPanelSet_Rodent extends C_CustomPanelSet {
 		if (vegetationInspector != null) {
 			int nbVegetationAgents = vegetationInspector.getVegetationList().size();
 			nbVegetationAgents = 1;// to compute sum instead of mean, may be commented if needed
-			curveVegetation.getChart().setData("ShrubEnergy", RepastEssentials.GetTickCount(), vegetationInspector
+			curveVegetation.getChart().setData("ShrubEnergy", this.date_Ums, vegetationInspector
 					.getShrubEnergy() / nbVegetationAgents);
-			curveVegetation.getChart().setData("CropEnergy", RepastEssentials.GetTickCount(), vegetationInspector
+			curveVegetation.getChart().setData("CropEnergy", this.date_Ums, vegetationInspector
 					.getCropEnergy() / nbVegetationAgents);
-			curveVegetation.getChart().setData("GrassEnergy", RepastEssentials.GetTickCount(), vegetationInspector
+			curveVegetation.getChart().setData("GrassEnergy", this.date_Ums, vegetationInspector
 					.getGrassEnergy() / nbVegetationAgents);
 			// TODO number in source 2016.07 JLF rainFall multiplier (arbitrary)
-			curveVegetation.getChart().setData("TotalRainFall", RepastEssentials.GetTickCount(), vegetationInspector
+			curveVegetation.getChart().setData("TotalRainFall", this.date_Ums, vegetationInspector
 					.getTotalPrecipitation_Umm());
 		}
 		// ORNITHODOROS DISPLAY
 		if (ornithodorosInspector != null) {
-			curveOrnithodoros.getChart().setData("Births", RepastEssentials.GetTickCount(), ornithodorosInspector
+			curveOrnithodoros.getChart().setData("Births", this.date_Ums, ornithodorosInspector
 					.getBirthNumber());
-			curveOrnithodoros.getChart().setData("Bites", RepastEssentials.GetTickCount(), ornithodorosInspector
+			curveOrnithodoros.getChart().setData("Bites", this.date_Ums, ornithodorosInspector
 					.getBiteNumber());
-			curvedesease.getChart().setData("Infected Ticks", RepastEssentials.GetTickCount(), ornithodorosInspector
+			curvedesease.getChart().setData("Infected Ticks", this.date_Ums, ornithodorosInspector
 					.getInfectedNumber());
-			curvedesease.getChart().setData("Healthy Ticks", RepastEssentials.GetTickCount(), ornithodorosInspector
+			curvedesease.getChart().setData("Healthy Ticks", this.date_Ums, ornithodorosInspector
 					.getHealthyNumber());
-			// curveOrnithodoros.getChart().setData("Hibernation Average", RepastEssentials.GetTickCount(),
+			// curveOrnithodoros.getChart().setData("Hibernation Average", this.date_Ums,
 			// ornithodorosInspector.getHibernationAverage());
-			// curveOrnithodoros.getChart().setData("Population", RepastEssentials.GetTickCount(),
+			// curveOrnithodoros.getChart().setData("Population", this.date_Ums,
 			// ornithodorosInspector.getTicksNumber());
-			// curveOrnithodoros.getChart().setData("Male", RepastEssentials.GetTickCount(), ornithodorosInspector.getTickMale());
-			// curveOrnithodoros.getChart().setData("Female", RepastEssentials.GetTickCount(),
+			// curveOrnithodoros.getChart().setData("Male", this.date_Ums, ornithodorosInspector.getTickMale());
+			// curveOrnithodoros.getChart().setData("Female", this.date_Ums,
 			// ornithodorosInspector.getTickFemale());
 			// INFECTED RODENT DISPLAY
-			curvedesease.getChart().setData("Infected Rodent", RepastEssentials.GetTickCount(), ((C_InspectorPopulationRodent) populationInspector)
+			curvedesease.getChart().setData("Infected Rodent", this.date_Ums, ((C_InspectorPopulationRodent) populationInspector)
 					.getInfectedRodents());
-			curvedesease.getChart().setData("Healthy Rodent", RepastEssentials.GetTickCount(), ((C_InspectorPopulationRodent) populationInspector)
+			curvedesease.getChart().setData("Healthy Rodent", this.date_Ums, ((C_InspectorPopulationRodent) populationInspector)
 					.getHealthyRodent());
 		}
 	}
