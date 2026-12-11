@@ -170,8 +170,8 @@ public class C_Protocol_PNMC_whale extends C_Protocol_PNMC_temperature {
 			oneWhale.manageActivities();
 		}
 	}
-	protected void whales_manageFollowersGroups0(C_Megaptera oneWhale, String groupCode) {}
-	protected void whales_manageFollowersGroups(C_Megaptera oneWhale, String groupCode) {
+	protected void whales_manageFollowersGroups(C_Megaptera oneWhale, String groupCode) {}
+	protected void whales_manageFollowersGroups0(C_Megaptera oneWhale, String groupCode) {
 		String sex = oneWhale.testMale()?"M":"F";
 		String alterSex = sex.equals("M")?"F":"M";
 		String calfSex;

@@ -33,12 +33,9 @@ public class C_CustomPanelSet implements IAction, ModelInitializer {
 	protected Map<String,Double> energyMap = null;// used for energy graph
 	protected Map<String,Double> populationMap = null;// used for population graph
 	protected Map<String,Double> dispersalMap = null;// used for dispersal graph
-	public static ArrayList<String> energyCurves = new ArrayList<String>();// used for energy graph (must be static to
-	                                                                       // be invoked
-	                                                                       // and cleared in
-	public static ArrayList<String> populationCurves = new ArrayList<String>();// used for energy graph (must be static
-	                                                                           // to be
-	                                                                           // invoked and cleared in
+	// used for energy graph (must be static to be invoked and cleared in
+	public static ArrayList<String> energyCurves = new ArrayList<String>();
+	public static ArrayList<String> populationCurves = new ArrayList<String>();
 	protected IAction action = this; // Récupère l'implémentation de IDisplay
 	protected C_CustomPanelFactory curveEnergy, curvePopSize, curveDispersal;
 	protected long date_Ums;
@@ -58,7 +55,7 @@ public class C_CustomPanelSet implements IAction, ModelInitializer {
 				// ENERGY JLF 02.2021
 				if(A_Protocol.inspectorEnergy!=null){
 					energyMap = A_Protocol.inspectorEnergy.getEnergyBySpecies();
-					curveEnergy = createTimePlot("Energy (mean)", "mean energy (pseudo-kcal)");
+					curveEnergy = createTimePlot("Energy (mean)","mean energy (pseudo-kcal)");
 					runState.getGUIRegistry().addDisplay("Energy",GUIRegistryType.OTHER,curveEnergy);
 					plot = curveEnergy.getChart().getChartPanel().getChart().getXYPlot();
 					// for (int i = 0; i < energyMap.size(); i++)
@@ -69,11 +66,11 @@ public class C_CustomPanelSet implements IAction, ModelInitializer {
 
 				// POPULATION SIZES
 				populationMap = C_InspectorPopulation.populationBySpecies;
-				curvePopSize = createTimePlot("Populations sizes", "Population size");
+				curvePopSize = createTimePlot("Populations sizes","Population size");
 				runState.getGUIRegistry().addDisplay("Populations sizes",GUIRegistryType.OTHER,curvePopSize);
 
 				// DISPERSAL
-				curveDispersal = createTimePlot("Dispersals", "Dispersal (m)");
+				curveDispersal = createTimePlot("Dispersals","Dispersal (m)");
 				runState.getGUIRegistry().addDisplay("Dispersals",GUIRegistryType.OTHER,curveDispersal);
 
 				initWorldSpecificPlots(runState);
@@ -145,26 +142,23 @@ public class C_CustomPanelSet implements IAction, ModelInitializer {
 					}
 					// if (!key.equals("C_GenomeGerbillusNigeriae"))
 					if(this.populationMap.get(key)>=1000)
-					    curvePopSize.getChart().setData(key,this.date_Ums,this.populationMap.get(key)
-					            /100);
+					    curvePopSize.getChart().setData(key,this.date_Ums,this.populationMap.get(key)/100);
 					else
-					    curvePopSize.getChart().setData(key,this.date_Ums,this.populationMap.get(
-					            key));
+					    curvePopSize.getChart().setData(key,this.date_Ums,this.populationMap.get(key));
 				}
 			}
 		}
 	}
 	/** Create a line chart with simulation calendar as domain axis */
 	protected C_CustomPanelFactory createTimePlot(String title, String yLabel) {
-	    C_CustomPanelFactory panel = new C_CustomPanelFactory(title,
-	            C_Chart.LINE, "Date", yLabel);
-	    XYPlot plot = panel.getChart().getChartPanel().getChart().getXYPlot();
-	    DateAxis dateAxis = new DateAxis("Date");
-	    SimpleDateFormat format = new SimpleDateFormat("MMM yy");
-	    format.setTimeZone(A_Protocol.protocolCalendar.getTimeZone());
-	    dateAxis.setTimeZone(A_Protocol.protocolCalendar.getTimeZone());
-	    dateAxis.setDateFormatOverride(format);
-	    plot.setDomainAxis(dateAxis);
-	    return panel;
+		C_CustomPanelFactory panel = new C_CustomPanelFactory(title,C_Chart.LINE,"Date",yLabel);
+		XYPlot plot = panel.getChart().getChartPanel().getChart().getXYPlot();
+		DateAxis dateAxis = new DateAxis("Date");
+		SimpleDateFormat format = new SimpleDateFormat("MMM yy");
+		format.setTimeZone(A_Protocol.protocolCalendar.getTimeZone());
+		dateAxis.setTimeZone(A_Protocol.protocolCalendar.getTimeZone());
+		dateAxis.setDateFormatOverride(format);
+		plot.setDomainAxis(dateAxis);
+		return panel;
 	}
 }
