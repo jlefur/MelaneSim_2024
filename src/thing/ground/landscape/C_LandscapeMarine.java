@@ -108,7 +108,7 @@ public class C_LandscapeMarine extends C_Landscape implements I_ConstantPNMC {
 				if(matriceLue[i][j]>=8) matriceLue[i][j] = TERRESTRIAL_MIN_AFFINITY;
 				this.getValueLayer().set(matriceLue[i][j],i,j);
 				// energy values are 0-green, 1-orange, 2-red or 3-black forN/A ( viz. land)
-				this.getEnergyValueLayer().set((int)(Math.random()*3),i,j);
+				this.getEnergyValueLayer().set((int)(C_ContextCreator.randomGeneratorForDisplay.nextDouble()*3),i,j);
 				this.grid[i][j] = new C_SoilCellMarine(matriceLue[i][j],i,j);
 			}
 		}

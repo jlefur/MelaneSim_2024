@@ -5,6 +5,7 @@ import java.util.TimeZone;
 
 import data.C_Event;
 import data.C_ReadRasterDouble;
+import melanesim.C_ContextCreator;
 import repast.simphony.context.Context;
 import repast.simphony.valueLayer.GridValueLayer;
 import thing.ground.C_SoilCellMarine;
@@ -29,8 +30,8 @@ public class C_Protocol_PNMC_plankton extends C_Protocol_PNMC_drifters {
 		int gridWidth = this.landscape.dimension_Ucell.width, gridHeight = this.landscape.dimension_Ucell.height;
 		this.planktonValueLayer = new GridValueLayer(PLANKTON_GRID,true,
 		        new repast.simphony.space.grid.WrapAroundBorders(),gridWidth,gridHeight);
-		for(int i = gridWidth-1; i>=0; i--) for(int j = gridHeight-1; j>=0; j--) this.planktonValueLayer.set((int)(Math
-		        .random()*10),i,j);// TODO JLF 06.2026 GRAVE random generator not managed
+		for(int i = gridWidth-1; i>=0; i--) for(int j = gridHeight-1; j>=0; j--) this.planktonValueLayer.set(
+		        (int)(C_ContextCreator.randomGeneratorForDisplay.nextDouble()*10),i,j);
 		context.addValueLayer(this.planktonValueLayer);
 	}
 	//

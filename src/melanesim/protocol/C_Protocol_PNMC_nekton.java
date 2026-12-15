@@ -5,6 +5,7 @@ import java.util.TimeZone;
 
 import data.C_Event;
 import data.C_ReadRasterDouble;
+import melanesim.C_ContextCreator;
 import repast.simphony.context.Context;
 import repast.simphony.valueLayer.GridValueLayer;
 import thing.I_MarineActor.DriverType;
@@ -29,8 +30,8 @@ public class C_Protocol_PNMC_nekton extends C_Protocol_PNMC_plankton {
 		int gridWidth = this.landscape.dimension_Ucell.width, gridHeight = this.landscape.dimension_Ucell.height;
 		this.nektonValueLayer = new GridValueLayer(NEKTON_GRID,true,new repast.simphony.space.grid.WrapAroundBorders(),
 		        gridWidth,gridHeight);
-		for(int i = gridWidth-1; i>=0; i--) for(int j = gridHeight-1; j>=0; j--) this.nektonValueLayer.set((int)(Math
-		        .random()*7),i,j);// TODO JLF 06.2026 GRAVE random generator not managed
+		for(int i = gridWidth-1; i>=0; i--) for(int j = gridHeight-1; j>=0; j--) this.nektonValueLayer.set(
+		        (int)(C_ContextCreator.randomGeneratorForDisplay.nextDouble()*7),i,j);
 		context.addValueLayer(this.nektonValueLayer);
 	}
 	//

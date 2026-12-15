@@ -1,7 +1,5 @@
 package thing;
 
-import java.util.Random;
-
 import data.constants.I_ConstantPNMC;
 import data.converters.C_ConvertTimeAndSpace;
 import melanesim.C_ContextCreator;
@@ -11,8 +9,8 @@ public class C_Ship_cargo extends A_Animal implements I_ConstantPNMC, I_MarineAc
 	//
 	// FIELD
 	//
-	// TODO JLF 06.2026 GRAVE random generator not managed
-	private String destination = new java.util.Random().nextBoolean()?"NORTH":"SOUTH"; // au choix à l'initialisation
+	// au choix à l'initialisation
+	private String destination = C_ContextCreator.randomGeneratorForDestination.nextDouble()<0.5?"NORTH":"SOUTH";
 	//
 	// CONSTRUCTOR
 	//
@@ -57,7 +55,10 @@ public class C_Ship_cargo extends A_Animal implements I_ConstantPNMC, I_MarineAc
 	}
 	/** patch - récupère l'énergie enlevée par l'actionMove de super 12.2025 */
 	@Override
-	public void actionMove() { this.energy_Ukcal++; super.actionMove(); }
+	public void actionMove() {
+		this.energy_Ukcal++;
+		super.actionMove();
+	}
 	/** Initialize speed and sensing using time and space conversion<br>
 	 * override retrieve speed from genome @see NB: can be used standalone if users parameters are changed during
 	 * simulation<br>
@@ -65,9 +66,8 @@ public class C_Ship_cargo extends A_Animal implements I_ConstantPNMC, I_MarineAc
 	 * @author lefur 2025.10 */
 	@Override
 	public void initParameters() {
-		Random rand = new Random();// TODO JLF 06.2026 GRAVE random generator not managed
-		double speed_UmeterByDay = 1852.*24.*rand.nextDouble(10.)+1.;// speed = 1-10 milles/heure (10 noeuds) 
-		//TODO JLF 06.2025 number in source ships speed = 10 noeuds
+		// TODO JLF 06.2025 number in source ships speed = 1-10 milles/heure (10 noeuds)
+		double speed_UmeterByDay = 1852.*24.*(1.+9.*C_ContextCreator.randomGeneratorForInitialisation.nextDouble());
 		this.speed_UmeterByTick = speed_UmeterByDay/C_ConvertTimeAndSpace.oneDay_Utick;
 	}
 	//
@@ -78,19 +78,18 @@ public class C_Ship_cargo extends A_Animal implements I_ConstantPNMC, I_MarineAc
 	// NOUMEA: 231, 94 -> 272, 0
 	public void setNewTarget() {
 		int min, max, column;
-		Random rand = new Random();// TODO JLF 06.2026 GRAVE random generator not managed
 		if(this.destination.equals("NORTH")){
 			this.destination = "SOUTH";
 			min = 225;
 			max = 272;// TODO number in source 2025.10 jlf
-			column = rand.nextInt(max-min+1)+min;
+			column = (int)(C_ContextCreator.randomGeneratorForDestination.nextDouble()*(max-min+1))+min;
 			this.setTarget(myLandscape.getGrid()[column][1]);// TODO number in source 2025.10 jlf
 		}
 		else{
 			this.destination = "NORTH";
 			min = 53;
 			max = 96;// TODO number in source 2018.03 jlf
-			column = rand.nextInt(max-min+1)+min;
+			column = (int)(C_ContextCreator.randomGeneratorForDestination.nextDouble()*(max-min+1))+min;
 			this.setTarget(myLandscape.getGrid()[column][266]);// TODO number in source 2025.10 jlf
 		}
 		// if (rand.nextDouble() < .2) {

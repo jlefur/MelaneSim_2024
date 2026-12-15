@@ -8,6 +8,7 @@ import org.locationtech.jts.geom.Coordinate;
 
 import data.C_Event;
 import data.C_ReadRasterDouble;
+import melanesim.C_ContextCreator;
 import repast.simphony.context.Context;
 import repast.simphony.valueLayer.GridValueLayer;
 import thing.ground.C_SoilCellMarine;
@@ -27,12 +28,11 @@ public class C_Protocol_PNMC_temperature extends C_Protocol_PNMC_ship {
 	public C_Protocol_PNMC_temperature(Context<Object> ctxt) {
 		super(ctxt);
 		int gridWidth = this.landscape.dimension_Ucell.width, gridHeight = this.landscape.dimension_Ucell.height;
-		// Use TEMPERATURE_GRID name so the existing scenario.xml nekton display finds this
-		// layer
+		// Use TEMPERATURE_GRID name so the existing scenario.xml nekton display finds this layer
 		this.temperatureValueLayer = new GridValueLayer(TEMPERATURE_GRID,true,
 		        new repast.simphony.space.grid.WrapAroundBorders(),gridWidth,gridHeight);
 		for(int i = gridWidth-1; i>=0; i--) for(int j = gridHeight-1; j>=0; j--) this.temperatureValueLayer.set(
-		        (int)(Math.random()*13),i,j);
+		        (int)(C_ContextCreator.randomGeneratorForDisplay.nextDouble()*13),i,j);
 		context.addValueLayer(this.temperatureValueLayer);
 	}
 	//

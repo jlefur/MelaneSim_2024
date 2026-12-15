@@ -82,6 +82,8 @@ public class C_Protocol_PNMC_whale extends C_Protocol_PNMC_temperature {
 					    follower.hasEnteredDomain = true;
 					    follower.hasLeftDomain = false;
 					    this.contextualizeNewThingInContainer(follower,follower.retrieveMyHome());
+					    follower.hasEnteredDomain = false;
+					    follower.setEnergy_Ukcal(WHALE_ENERGY_Ukcal);
 					    if(C_Parameters.VERBOSE)
 					        A_Protocol.event("C_Protocol_PNMC_whale.step_Utick()",follower.toString()
 					                +" has ENTERED domain",isNotError);
@@ -170,8 +172,8 @@ public class C_Protocol_PNMC_whale extends C_Protocol_PNMC_temperature {
 			oneWhale.manageActivities();
 		}
 	}
-	protected void whales_manageFollowersGroups(C_Megaptera oneWhale, String groupCode) {}
-	protected void whales_manageFollowersGroups0(C_Megaptera oneWhale, String groupCode) {
+	protected void whales_manageFollowersGroups0(C_Megaptera oneWhale, String groupCode) {}
+	protected void whales_manageFollowersGroups(C_Megaptera oneWhale, String groupCode) {
 		String sex = oneWhale.testMale()?"M":"F";
 		String alterSex = sex.equals("M")?"F":"M";
 		String calfSex;

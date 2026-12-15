@@ -118,6 +118,8 @@ public class C_ContextCreator implements ContextBuilder<Object>, I_ConstantNumer
 		nbGen++;
 		randomGeneratorForOlfactionRecognition = RandomHelper.registerGenerator("", OLFACTION_RECOGNITION_RANDOM_SEED);
 		nbGen++;
+		randomGeneratorForDisplay = RandomHelper.registerGenerator("", DISPLAY_RANDOM_SEED);
+		nbGen++;
 		return (nbGen);
 	}
 	/** Initialization of the protocol declared in sim_constants author: J.LeFur 07.2012 */

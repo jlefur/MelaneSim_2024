@@ -10,6 +10,7 @@ import data.constants.rodents.I_ConstantGerbil;
 import data.constants.rodents.I_ConstantImagesNames;
 import data.constants.rodents.I_ConstantStringRodents;
 import melanesim.C_ContextCreator;
+import melanesim.protocol.A_Protocol_PNMC;
 import repast.simphony.engine.environment.RunEnvironment;
 import repast.simphony.visualizationOGL2D.StyleOGL2D;
 import saf.v3d.ShapeFactory2D;
@@ -310,7 +311,10 @@ public class C_StyleAgent implements StyleOGL2D<I_SituatedThing>, I_ConstantStri
 				if(agent instanceof A_Animal && ((A_Animal)agent).hasEnteredDomain){
 					spatial = factory.createCircle(CIRCLE_RADIUS*2.f,4);// diamond shape
 					// TODO number in source 2018.05 JLF for displaying entering rodents
-					if(Math.random()>.98) ((A_Animal)agent).hasEnteredDomain = false;
+					// Preserve legacy rodent behaviour without affecting marine agents
+					if(!(C_ContextCreator.protocol instanceof A_Protocol_PNMC))
+					    if(C_ContextCreator.randomGeneratorForDisplay.nextDouble()>.98)
+					        ((A_Animal)agent).hasEnteredDomain = false;
 				}
 			}
 			((A_VisibleAgent)agent).hasToSwitchFace = false;
