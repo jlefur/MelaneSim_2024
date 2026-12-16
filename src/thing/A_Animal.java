@@ -552,7 +552,7 @@ public abstract class A_Animal extends A_Organism implements I_ConstantNumeric {
 	 * @author LeFur 08.2012, 08.2017 */
 	protected boolean isArrived(double speed) {
 		if(this.isDead()){
-			A_Protocol.event("A_Animal.isArrived",this+" is dead, returning false",isError);
+			if(C_Parameters.VERBOSE) A_Protocol.event("A_Animal.isArrived",this+" is dead, returning false",isError);
 			return false;
 		}
 		Coordinate currentCoord_Umeter = this.getCoordinate_Umeter();
