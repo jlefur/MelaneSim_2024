@@ -11,6 +11,7 @@ import melanesim.protocol.C_Protocol_PNMC_drifters;
 import melanesim.protocol.C_Protocol_PNMC_nekton;
 import melanesim.protocol.C_Protocol_PNMC_plankton;
 import melanesim.protocol.C_Protocol_PNMC_ship;
+import melanesim.protocol.C_Protocol_PNMC_ships_astar;
 import melanesim.protocol.C_Protocol_PNMC_temperature;
 import melanesim.protocol.C_Protocol_PNMC_whale;
 import melanesim.protocol.rodents.C_ProtocolBandia;
@@ -131,6 +132,7 @@ public class C_ContextCreator implements ContextBuilder<Object>, I_ConstantNumer
 		else if (C_Parameters.PROTOCOL.equals(PNMC_SHIP)) protocol = new C_Protocol_PNMC_ship(context);
 		else if (C_Parameters.PROTOCOL.equals(PNMC_TEMPERATURE)) protocol = new C_Protocol_PNMC_temperature(context);
 		else if (C_Parameters.PROTOCOL.equals(PNMC_WHALE)) protocol = new C_Protocol_PNMC_whale(context);
+		else if (C_Parameters.PROTOCOL.equals(PNMC_SHIPS_ASTAR)) protocol = new C_Protocol_PNMC_ships_astar(context);
 		// RODENT BOUND PROTOCOLS
 		else if (C_Parameters.PROTOCOL.contains(CHIZE)) protocol = new C_ProtocolChize(context);
 		else if (C_Parameters.PROTOCOL.equals(HYBRID_UNIFORM)) protocol = new C_ProtocolHybridUniform(context);

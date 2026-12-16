@@ -327,14 +327,12 @@ public class C_UserPanel extends JPanel implements UserPanelCreator, I_ConstantS
 	/** Determine whether the current protocol requires a day/night indicator.
 	 * @author M SALL 12.2020, */
 	public boolean hasToShowDayMoments() {
+		if(C_Parameters.PROTOCOL.contains("PNMC")) return true;
+		// rodents protocol cases)
 		switch(C_Parameters.PROTOCOL){
 			case DODEL2:
 			case DODEL:
 			case GERBIL:
-			case PNMC_DRIFTERS:
-			case PNMC_PLANKTON:
-			case PNMC_NEKTON:
-			case PNMC_WHALE:
 				return true;
 			default:
 				return false;

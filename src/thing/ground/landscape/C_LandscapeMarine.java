@@ -17,7 +17,6 @@ import repast.simphony.context.Context;
 import repast.simphony.valueLayer.GridValueLayer;
 import thing.A_Organism;
 import thing.A_VisibleAgent;
-import thing.C_Megaptera;
 import thing.C_Plankton;
 import thing.ground.C_SoilCellMarine;
 import thing.ground.C_SoilCellMarineEnergy;

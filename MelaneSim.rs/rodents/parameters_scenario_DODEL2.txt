@@ -13,7 +13,7 @@
 		type="java.lang.String" defaultValue="s" isReadOnly="false"
 		converter="repast.simphony.parameter.StringConverterFactory$StringStringConverter" />
 	<parameter name="TICK_LENGTH_Ucalendar" displayName="0b/ Tick length"
-		type="java.lang.Integer" defaultValue="100" isReadOnly="false"
+		type="java.lang.Integer" defaultValue="200" isReadOnly="false"
 		converter="repast.simphony.parameter.StringConverterFactory$IntConverter" />
 	<parameter name="CELL_WIDTH_Ucm" displayName="0c/ nb centimeters in one pixel (100 = exact scale)"
 		type="java.lang.Integer" defaultValue="100" isReadOnly="false"

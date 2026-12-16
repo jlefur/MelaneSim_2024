@@ -21,7 +21,10 @@ public interface I_ConstantImagesNames {
 	public static final String WHALE_MALE_TAGGED_SWITCHED_ICON = "../whales/whaleMaleTagged_switched";
 	public static final String WHALE_FEMALE_TAGGED_SWITCHED_ICON = "../whales/whaleFemaleTagged_switched";
 	public static final String WHALE_CALF_ICON = "../whales/whaleCalf";
-	// PNMC - surface current direction	
+
+	public static final String HARBOUR_ICON = "../HARBOUR";// MIAGE2026
+
+	// PNMC - surface current direction
 	public static final String NORTH_ICON = "../arrows/NORTH";
 	public static final String NORTH_EAST_ICON = "../arrows/NORTH_EAST";
 	public static final String EAST_ICON = "../arrows/EAST";
@@ -54,7 +57,7 @@ public interface I_ConstantImagesNames {
 	public static final String POLICE_ICON = "../sliders/policeControl";
 	public static final String TOURISM_ICON = "../sliders/tourism";
 	public static final String TEMPERATURE_ICON = "../sliders/temperature";
-	
+
 	// DODEL
 	public static final String MOUSE_FEMALE_CHILD = "MOUSE_FEMALE_CHILD";
 	public static final String MOUSE_FEMALE_ADULT = "MOUSE_FEMALE_ADULT";
@@ -92,9 +95,11 @@ public interface I_ConstantImagesNames {
 	public static final String VEHICLE_TRAIN = "VEHICLE_TRAIN";
 	public static final String VEHICLE_TRUCK = "VEHICLE_TRUCK";
 	public static final String VEHICLE_CAR = "VEHICLE_CAR";
-	public static final String VEHICLE_TAXI = "VEHICLE_TAXI";// a taxi event generates (a) human carrier(s) with bush taxi
-	public static final String VEHICLE_TAXI_DODEL = "VEHICLE_TAXI_DODEL";// a taxi event generates (a) human carrier(s) with bush
-																			// taxi
+	public static final String VEHICLE_TAXI = "VEHICLE_TAXI";// a taxi event generates (a) human carrier(s) with bush
+	                                                         // taxi
+	public static final String VEHICLE_TAXI_DODEL = "VEHICLE_TAXI_DODEL";// a taxi event generates (a) human carrier(s)
+	                                                                     // with bush
+	                                                                     // taxi
 	public static final String VEHICLE_LOADED = "VEHICLE_LOADED";
 	public static final String VEHICLE_PARKED = "VEHICLE_PARKED";
 	public static final String RATTUS_MATURE = "rattusMature";
@@ -112,7 +117,7 @@ public interface I_ConstantImagesNames {
 	public static final String GERBIL_IMMATURE = "20180302-gerbilImmature";
 	public static final String GERBIL_DISPERSE = "20180207-gerbilDisperse";
 	public static final String GERBIL_HIDE = "20180207-gerbilHide";
-//	public static final String GERBIL_UNDERGROUND = "20180207-gerbilUnderground";
+	// public static final String GERBIL_UNDERGROUND = "20180207-gerbilUnderground";
 	public static final String GERBIL_UNDERGROUND = "20210314-gerbilUnderground";
 	public static final String BARNOWL_ICON = "20161020-barnOwl";
 	public static final String NESTLE_ICON = "20180425-nestle";
@@ -128,7 +133,7 @@ public interface I_ConstantImagesNames {
 	public static final String SHRUBS = "shrubs";
 	public static final String BARREN = "barren";
 	public static final String TREES = "tree";
-	//DODEL 2
+	// DODEL 2
 	public static final String TAGGED = "tagged";
 	public static final String MAN = "man";
 	public static final String WOMAN = "woman";
@@ -158,6 +163,5 @@ public interface I_ConstantImagesNames {
 	public static final String CAT_ADULT_FEMALE = "20210525-FelisSilvestrisCatus_Female";
 	public static final String CAT_YOUNG_MALE = "20210525-FelisSilvestrisCatus_Young_Male";
 	public static final String CAT_YOUNG_FEMALE = "20210525-FelisSilvestrisCatus_Young_Female";
-	
 
 }
