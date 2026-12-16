@@ -44,9 +44,12 @@ public class C_Protocol_PNMC_ship extends C_Protocol_PNMC_nekton {
 		super.step_Utick();
 	}
 	@Override
-	/** Add cargo ship at any end of the main corridor - JLF 10.2025 */
 	protected void initPopulations() {
 		super.initPopulations();
+		this.initCargoShipsPopulation();
+	}
+	/** Add cargo ship at any end of the main corridor - JLF 10.2025 */
+	protected void initCargoShipsPopulation() {
 		for(int i = 1; i<=CARGO_POPULATION; i++){
 			C_Ship_cargo cargo = createCargoShip();
 			this.contextualizeNewThingInContainer(cargo,(I_Container)cargo.getTarget());

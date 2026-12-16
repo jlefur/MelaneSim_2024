@@ -108,7 +108,7 @@ public abstract class A_Protocol_PNMC extends A_Protocol implements I_ConstantPN
 			else{
 				((C_LandscapeMarine)this.landscape).assertCellsEnergy2();
 			}
-			//saveScreen();
+			saveScreen();
 			this.rasterWriter.export(((C_LandscapeMarine)this.landscape).getEnergyValueLayer(),"energy","CSV");
 		}
 	}
@@ -159,7 +159,7 @@ public abstract class A_Protocol_PNMC extends A_Protocol implements I_ConstantPN
 		Integer currentMonth = A_Protocol.protocolCalendar.get(Calendar.MONTH);
 		Integer currentDay = A_Protocol.protocolCalendar.get(Calendar.DAY_OF_YEAR);
 		Integer currentHour = A_Protocol.protocolCalendar.get(Calendar.HOUR_OF_DAY);
-		String currentDate = "Energy-"+currentYear+"."+String.format("%02d",currentMonth)+String.format("%03d",
+		String currentDate = "Energy-"+currentYear+"."+String.format("%02d",currentMonth)+"_"+String.format("%03d",
 		        currentDay)+"_"+String.format("%02d",currentHour);
 		// or String currentDate = currentYear + "." + String.format("%03d", currentDay)
 		// + "_"+ String.format("%03d", currentHour);
