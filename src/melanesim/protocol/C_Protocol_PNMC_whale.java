@@ -55,7 +55,7 @@ public class C_Protocol_PNMC_whale extends C_Protocol_PNMC_temperature {
 		super.initFixedParameters();
 	}
 	@Override
-	public void initCalendar() { protocolCalendar.set(2021,Calendar.JULY,16); }// for whale development
+	public void initCalendar() { protocolCalendar.set(2021,Calendar.JUNE,16); }// for whale development
 	@Override
 	/** Specifically manage whales entering or leaving domain */
 	public void step_Utick() {
