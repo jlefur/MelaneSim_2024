@@ -71,39 +71,38 @@ public class C_UserPanelMarineV2 extends C_UserPanel implements I_ConstantPNMC {
 		Component[] title = this.titleBox.getComponents();
 		this.titleBox.removeAll();
 		this.titleBox.setLayout(new BorderLayout());
-		for (Component c : title)
-			this.titleBox.add(c, BorderLayout.CENTER);
+		for(Component c:title) this.titleBox.add(c,BorderLayout.CENTER);
 		// C. BOXES METERS - 1.BOX POPULATION
-		this.meterPlankton = new C_Meter("Plancton (X1E3)", true, 1000);
+		this.meterPlankton = new C_Meter("Plancton (X1E3)",true,1000);
 		this.metersPopulation.add(this.meterPlankton.getPan());
-		this.meterEnergy = new C_Meter("max energy (X1E3)", true, 1000);
+		this.meterEnergy = new C_Meter("max energy (X1E3)",true,1000);
 		this.metersPopulation.add(this.meterEnergy.getPan());
 		// Compteurs : passent à la ligne quand le panneau est trop étroit au lieu d'être coupés
-		this.metersPopulation.setLayout(new WrapLayout(FlowLayout.LEFT, 4, 0));
+		this.metersPopulation.setLayout(new WrapLayout(FlowLayout.LEFT,4,0));
 	}
 	@Override
 	/** Consoles réduites à quelques lignes, puis contrôle des poids énergétiques */
 	protected void initBottom() {
 		// D. BOX CONSOLE OUT //
 		C_UserPanel.consoleOut = createConsole();
-		consoleOut.setPreferredSize(new Dimension(10, CONSOLE_HEIGHT));
+		consoleOut.setPreferredSize(new Dimension(10,CONSOLE_HEIGHT));
 		System.setOut(consoleOut.getOut());
 		// E. BOX CONSOLE ERR //
 		C_UserPanel.consoleErr = createConsole();
-		consoleErr.setPreferredSize(new Dimension(10, CONSOLE_HEIGHT));
+		consoleErr.setPreferredSize(new Dimension(10,CONSOLE_HEIGHT));
 		// Une seule console à onglets (Output / Error) : la console d'erreur ne prend plus de place
 		this.consoleTabs = new JTabbedPane(JTabbedPane.TOP);
-		this.consoleTabs.addTab(TAB_OUT, consoleOut);
-		this.consoleTabs.addTab(TAB_ERR, consoleErr);
-		this.consoleTabs.addChangeListener(e -> {
-			if (this.consoleTabs.getSelectedIndex() == ERR_TAB) clearErrorSignal();
+		this.consoleTabs.addTab(TAB_OUT,consoleOut);
+		this.consoleTabs.addTab(TAB_ERR,consoleErr);
+		this.consoleTabs.addChangeListener(e->{
+			if(this.consoleTabs.getSelectedIndex()==ERR_TAB) clearErrorSignal();
 		});
-		System.setErr(new PrintStream(new ErrorSignalStream(consoleErr.getErr()), true));
+		System.setErr(new PrintStream(new ErrorSignalStream(consoleErr.getErr()),true));
 
 		JPanel consoles = new JPanel(new BorderLayout());
-		consoles.add(this.consoleTabs, BorderLayout.CENTER);
+		consoles.add(this.consoleTabs,BorderLayout.CENTER);
 		consoles.setAlignmentX(Component.LEFT_ALIGNMENT);
-		consoles.setMaximumSize(new Dimension(Integer.MAX_VALUE, consoles.getPreferredSize().height));
+		consoles.setMaximumSize(new Dimension(Integer.MAX_VALUE,consoles.getPreferredSize().height));
 		this.consoleOutBox = consoles; // largeur ajustée au redimensionnement par C_UserPanel
 		this.add(consoles);
 
@@ -126,23 +125,26 @@ public class C_UserPanelMarineV2 extends C_UserPanel implements I_ConstantPNMC {
 	/** Gestion de l'image centrale (JLF - 2011, 2018, 2025) */
 	protected JLabel createTitleBlock(String FileName) {
 		String fileName = "";
-		switch (C_Parameters.PROTOCOL) {
-			case PNMC_DRIFTERS :
+		switch(C_Parameters.PROTOCOL){
+			case PNMC_DRIFTERS:
 				fileName = "icons/titleDrifters.1.gif";
 				break;
-			case PNMC_PLANKTON :
+			case PNMC_PLANKTON:
 				fileName = "icons/titlePlancton.1.gif";
 				break;
-			case PNMC_NEKTON :
+			case PNMC_NEKTON:
 				fileName = "icons/titleNecton.gif";
 				break;
-			case PNMC_SHIPS :
+			case PNMC_SHIP:
 				fileName = "icons/titleShips.gif";
 				break;
-			case PNMC_TEMPERATURE :
+			case PNMC_TEMPERATURE:
 				fileName = "icons/titleTemperature.gif";
 				break;
-			case PNMC_SHIPS_ASTAR :
+			case PNMC_WHALE:
+				fileName = "icons/titleWhale.gif";
+				break;
+			case PNMC_SHIPS_ASTAR:
 				fileName = "icons/titleShips.gif";
 				break;
 		}
@@ -156,132 +158,118 @@ public class C_UserPanelMarineV2 extends C_UserPanel implements I_ConstantPNMC {
 	 * puisque la hauteur du titre et des compteurs en dépend */
 	private void fitBlockHeights() {
 		boolean changed = false;
-		for (Component c : this.getComponents()) {
-			if (!(c instanceof JPanel) || c instanceof C_UserPanelEnergyLinearGridV2) continue;
-			Dimension max = new Dimension(Integer.MAX_VALUE, c.getPreferredSize().height);
-			if (!max.equals(c.getMaximumSize())) {
-				((JComponent) c).setMaximumSize(max);
+		for(Component c:this.getComponents()){
+			if(!(c instanceof JPanel) || c instanceof C_UserPanelEnergyLinearGridV2) continue;
+			Dimension max = new Dimension(Integer.MAX_VALUE,c.getPreferredSize().height);
+			if(!max.equals(c.getMaximumSize())){
+				((JComponent)c).setMaximumSize(max);
 				changed = true;
 			}
 		}
-		if (changed) this.revalidate();
+		if(changed) this.revalidate();
 	}
 	/** Image du titre réduite à la largeur disponible (jamais agrandie), proportions conservées */
 	private static class ScaledImageLabel extends JLabel {
 		private static final long serialVersionUID = 1L;
 		private final Image image;
-		ScaledImageLabel(Image image) {
-			this.image = image;
-		}
+		ScaledImageLabel(Image image) { this.image = image; }
 		private double scale() {
-			int w = this.image == null ? 0 : this.image.getWidth(null);
-			return (w <= 0 || getWidth() <= 0) ? 1. : Math.min(1., getWidth() / (double) w);
+			int w = this.image==null?0:this.image.getWidth(null);
+			return (w<=0 || getWidth()<=0)?1.:Math.min(1.,getWidth()/(double)w);
 		}
 		@Override
 		public Dimension getPreferredSize() {
-			if (this.image == null) return super.getPreferredSize();
-			return new Dimension(this.image.getWidth(null), (int) Math.ceil(this.image.getHeight(null) * scale()));
+			if(this.image==null) return super.getPreferredSize();
+			return new Dimension(this.image.getWidth(null),(int)Math.ceil(this.image.getHeight(null)*scale()));
 		}
 		@Override
-		public Dimension getMinimumSize() {
-			return new Dimension(0, getPreferredSize().height);
-		}
+		public Dimension getMinimumSize() { return new Dimension(0,getPreferredSize().height); }
 		@Override
 		protected void paintComponent(Graphics g) {
 			super.paintComponent(g);
-			if (this.image == null) return;
+			if(this.image==null) return;
 			double s = scale();
-			Graphics2D g2 = (Graphics2D) g.create();
-			g2.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
-			g2.drawImage(this.image, 0, 0, (int) (this.image.getWidth(null) * s), (int) (this.image.getHeight(null)
-					* s), null);
+			Graphics2D g2 = (Graphics2D)g.create();
+			g2.setRenderingHint(RenderingHints.KEY_INTERPOLATION,RenderingHints.VALUE_INTERPOLATION_BILINEAR);
+			g2.drawImage(this.image,0,0,(int)(this.image.getWidth(null)*s),(int)(this.image.getHeight(null)*s),null);
 			g2.dispose();
 		}
 	}
 	/** FlowLayout qui passe à la ligne et donne la hauteur correspondante (d'après WrapLayout, R. Camick) */
 	private static class WrapLayout extends FlowLayout {
 		private static final long serialVersionUID = 1L;
-		WrapLayout(int align, int hgap, int vgap) {
-			super(align, hgap, vgap);
-		}
+		WrapLayout(int align,int hgap,int vgap) { super(align, hgap, vgap); }
 		@Override
-		public Dimension preferredLayoutSize(Container target) {
-			return layoutSize(target, true);
-		}
+		public Dimension preferredLayoutSize(Container target) { return layoutSize(target,true); }
 		@Override
 		public Dimension minimumLayoutSize(Container target) {
-			Dimension d = layoutSize(target, false);
-			d.width -= getHgap() + 1;
+			Dimension d = layoutSize(target,false);
+			d.width -= getHgap()+1;
 			return d;
 		}
 		private Dimension layoutSize(Container target, boolean preferred) {
-			synchronized (target.getTreeLock()) {
+			synchronized(target.getTreeLock()){
 				// largeur disponible : celle du conteneur, ou à défaut celle d'un parent déjà dimensionné
 				Container c = target;
-				while (c.getSize().width == 0 && c.getParent() != null)
-					c = c.getParent();
-				int targetWidth = c.getSize().width == 0 ? Integer.MAX_VALUE : c.getSize().width;
+				while(c.getSize().width==0 && c.getParent()!=null) c = c.getParent();
+				int targetWidth = c.getSize().width==0?Integer.MAX_VALUE:c.getSize().width;
 				Insets insets = target.getInsets();
-				int maxWidth = targetWidth - (insets.left + insets.right + getHgap() * 2);
-				Dimension dim = new Dimension(0, 0);
+				int maxWidth = targetWidth-(insets.left+insets.right+getHgap()*2);
+				Dimension dim = new Dimension(0,0);
 				int rowWidth = 0, rowHeight = 0;
-				for (Component m : target.getComponents()) {
-					if (!m.isVisible()) continue;
-					Dimension d = preferred ? m.getPreferredSize() : m.getMinimumSize();
-					if (rowWidth + d.width > maxWidth && rowWidth > 0) {
-						dim.width = Math.max(dim.width, rowWidth);
-						dim.height += rowHeight + getVgap();
+				for(Component m:target.getComponents()){
+					if(!m.isVisible()) continue;
+					Dimension d = preferred?m.getPreferredSize():m.getMinimumSize();
+					if(rowWidth+d.width>maxWidth && rowWidth>0){
+						dim.width = Math.max(dim.width,rowWidth);
+						dim.height += rowHeight+getVgap();
 						rowWidth = 0;
 						rowHeight = 0;
 					}
-					if (rowWidth > 0) rowWidth += getHgap();
+					if(rowWidth>0) rowWidth += getHgap();
 					rowWidth += d.width;
-					rowHeight = Math.max(rowHeight, d.height);
+					rowHeight = Math.max(rowHeight,d.height);
 				}
-				dim.width = Math.max(dim.width, rowWidth);
+				dim.width = Math.max(dim.width,rowWidth);
 				dim.height += rowHeight;
-				dim.width += insets.left + insets.right + getHgap() * 2;
-				dim.height += insets.top + insets.bottom + getVgap() * 2;
+				dim.width += insets.left+insets.right+getHgap()*2;
+				dim.height += insets.top+insets.bottom+getVgap()*2;
 				return dim;
 			}
 		}
 	}
-	/** Signale sur l'onglet Error (titre en rouge + nombre de lignes) qu'une erreur est arrivée, si on ne le regarde pas */
+	/** Signale sur l'onglet Error (titre en rouge + nombre de lignes) qu'une erreur est arrivée, si on ne le regarde
+	 * pas */
 	private void signalError(int newLines) {
-		SwingUtilities.invokeLater(() -> {
-			if (this.consoleTabs.getSelectedIndex() == ERR_TAB) return;
+		SwingUtilities.invokeLater(()->{
+			if(this.consoleTabs.getSelectedIndex()==ERR_TAB) return;
 			this.unreadErrors += newLines;
-			this.consoleTabs.setTitleAt(ERR_TAB, TAB_ERR + " (" + this.unreadErrors + ")");
-			this.consoleTabs.setForegroundAt(ERR_TAB, Color.RED);
+			this.consoleTabs.setTitleAt(ERR_TAB,TAB_ERR+" ("+this.unreadErrors+")");
+			this.consoleTabs.setForegroundAt(ERR_TAB,Color.RED);
 		});
 	}
 	/** Remet l'onglet Error dans son état normal (appelé quand on l'ouvre) */
 	private void clearErrorSignal() {
 		this.unreadErrors = 0;
-		this.consoleTabs.setTitleAt(ERR_TAB, TAB_ERR);
-		this.consoleTabs.setForegroundAt(ERR_TAB, null);
+		this.consoleTabs.setTitleAt(ERR_TAB,TAB_ERR);
+		this.consoleTabs.setForegroundAt(ERR_TAB,null);
 	}
 	/** Flux d'erreur : écrit dans la console Error et compte les lignes pour signalError() */
 	private class ErrorSignalStream extends FilterOutputStream {
-		ErrorSignalStream(OutputStream target) {
-			super(target);
-		}
+		ErrorSignalStream(OutputStream target) { super(target); }
 		@Override
 		public void write(int b) throws IOException {
 			this.out.write(b);
-			if (b == '\n') signalError(1);
+			if(b=='\n') signalError(1);
 		}
 		@Override
 		public void write(byte[] b, int off, int len) throws IOException {
-			this.out.write(b, off, len);
+			this.out.write(b,off,len);
 			int lines = 0;
-			for (int i = off; i < off + len; i++)
-				if (b[i] == '\n') lines++;
-			if (lines > 0) signalError(lines);
+			for(int i = off; i<off+len; i++) if(b[i]=='\n') lines++;
+			if(lines>0) signalError(lines);
 		}
 	}
 	@Override
-	public String toString() {
-		return "MelaneSim user panel V2";
-	}
+	public String toString() { return "MelaneSim user panel V2"; }
 }

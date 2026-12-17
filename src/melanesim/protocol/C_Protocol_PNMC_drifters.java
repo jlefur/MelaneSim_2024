@@ -31,7 +31,7 @@ public class C_Protocol_PNMC_drifters extends A_Protocol_PNMC {
 		// if (this.chronogram == null) chronogram = new
 		// C_Chronogram("/20240314_PNMC.drifters.csv");
 		this.chronogram = new C_Chronogram("/20260423_PNMC.temperature.csv");
-		facilityMap = new C_Background(-2.35, 206., 134.);
+		facilityMap = new C_Background(-2.35,206.,134.);
 	}
 	//
 	// SPECIFIC METHODS
@@ -49,19 +49,18 @@ public class C_Protocol_PNMC_drifters extends A_Protocol_PNMC {
 		int grid_width = (int)dim.getWidth();
 		int grid_height = (int)dim.getHeight();
 		C_SoilCellMarine cell;
-		for(int i = 1;i<grid_width+1;i++){
+		for(int i = 1; i<grid_width+1; i++){
 			if(countWidth==PARTICLE_CELLS_SPACING){
 				countHeight = 1;
-				for(int j = 1;j<grid_height+1;j++){
+				for(int j = 1; j<grid_height+1; j++){
 					if(countHeight==PARTICLE_CELLS_SPACING){
 						cell = (C_SoilCellMarine)this.landscape.getGrid()[i-1][j-1];
 						if(cell.getAffinity()<TERRESTRIAL_MIN_AFFINITY){
 							this.contextualizeNewThingInContainer(createPlankton(),cell);
-							// TODO 10.2025 patch pas très robuste
-							if (C_Parameters.PROTOCOL.equals(PNMC_NEKTON)  || C_Parameters.PROTOCOL.equals(PNMC_TEMPERATURE) || C_Parameters.PROTOCOL.equals(PNMC_SHIP)|| C_Parameters.PROTOCOL.equals(PNMC_WHALE))
-								this.contextualizeNewThingInContainer(createNekton(), cell);
-							cell.setMyCurrent(new C_StreamCurrent(cell.getAffinity(), i - 1, j - 1));
-							contextualizeNewThingInSpace(cell.getMyCurrent(), i - 1, j - 1);
+							if(this instanceof C_Protocol_PNMC_nekton)// included daughter protocols
+							    this.contextualizeNewThingInContainer(createNekton(),cell);
+							cell.setMyCurrent(new C_StreamCurrent(cell.getAffinity(),i-1,j-1));
+							contextualizeNewThingInSpace(cell.getMyCurrent(),i-1,j-1);
 							particleCount++;
 						}
 						countHeight = 1;
@@ -73,10 +72,11 @@ public class C_Protocol_PNMC_drifters extends A_Protocol_PNMC {
 			else countWidth++;
 		}
 		System.out.println("C_Protocol_PNMC_drifters.init: Population of "+particleCount
-				+" plankton agent(s) created and positioned at the center of each grid cell");
-		if(C_Parameters.PROTOCOL.equals(PNMC_NEKTON)||C_Parameters.PROTOCOL.equals(PNMC_SHIP)|| C_Parameters.PROTOCOL.equals(PNMC_TEMPERATURE) || C_Parameters.PROTOCOL.equals(PNMC_WHALE))
-			System.out.println("C_Protocol_PNMC_drifters.init: Population of "+particleCount
-					+" micronekton agent(s) created and positioned at the center of each grid cell");
+		        +" plankton agent(s) created and positioned at the center of each grid cell");
+		if(C_Parameters.PROTOCOL.equals(PNMC_NEKTON) || C_Parameters.PROTOCOL.equals(PNMC_SHIP) || C_Parameters.PROTOCOL
+		        .equals(PNMC_TEMPERATURE) || C_Parameters.PROTOCOL.equals(PNMC_WHALE))
+		    System.out.println("C_Protocol_PNMC_drifters.init: Population of "+particleCount
+		            +" micronekton agent(s) created and positioned at the center of each grid cell");
 	}
 	//
 	// OVERRIDEN METHODS
@@ -93,13 +93,13 @@ public class C_Protocol_PNMC_drifters extends A_Protocol_PNMC {
 		C_SoilCellMarine cell = null;
 		switch(event.type){
 			case COMPUTE_ENERGY_EVENT:// Permet de suivre l'évolution saisonnière par exemple
-//				 this.computeMinMaxIntegrals();
-//				 ((C_LandscapeMarine) this.landscape).assertCellsEnergy();
-//				 Toolkit.getDefaultToolkit().beep();
-//				 saveScreen();
+				// this.computeMinMaxIntegrals();
+				// ((C_LandscapeMarine) this.landscape).assertCellsEnergy();
+				// Toolkit.getDefaultToolkit().beep();
+				// saveScreen();
 				break;
 			case CURRENT_EVENT:// file name example: PNMC_current_2021/202101_North.grd and
-								// PNMC_current_2021/202101_East.grd
+			                   // PNMC_current_2021/202101_East.grd
 				String url;
 				int imax = this.landscape.getDimension_Ucell().width;
 				int jmax = this.landscape.getDimension_Ucell().height;
@@ -108,21 +108,21 @@ public class C_Protocol_PNMC_drifters extends A_Protocol_PNMC {
 				// Month of simulation begin in 0, we need to +1 the month value and put 0
 				// before month value between 0 and 8
 				if(calendar.get(Calendar.MONTH)<9)
-					url = RASTER_PATH_MELANESIA+"PNMC_current_2021/2021"// + calendar.get(Calendar.YEAR)
-							+"0"+(calendar.get(Calendar.MONTH)+1);
+				    url = RASTER_PATH_MELANESIA+"PNMC_current_2021/2021"// + calendar.get(Calendar.YEAR)
+				            +"0"+(calendar.get(Calendar.MONTH)+1);
 				else
-					url = RASTER_PATH_MELANESIA+"PNMC_current_2021/2021"// + calendar.get(Calendar.YEAR)
-							+(calendar.get(Calendar.MONTH)+1);
+				    url = RASTER_PATH_MELANESIA+"PNMC_current_2021/2021"// + calendar.get(Calendar.YEAR)
+				            +(calendar.get(Calendar.MONTH)+1);
 				double[][] matriceLue = C_ReadRasterDouble.doubleRasterLoader(url+"_East.grd");
-				for(int i = 0;i<imax;i++){
-					for(int j = 0;j<jmax;j++){
+				for(int i = 0; i<imax; i++){
+					for(int j = 0; j<jmax; j++){
 						double value = matriceLue[i][j];
 						((C_SoilCellMarine)this.landscape.getGrid()[i][j]).setSpeedEastward_UmeterPerSecond(value);
 					}
 				}
 				matriceLue = C_ReadRasterDouble.doubleRasterLoader(url+"_North.grd");
-				for(int i = 0;i<imax;i++){
-					for(int j = 0;j<jmax;j++){
+				for(int i = 0; i<imax; i++){
+					for(int j = 0; j<jmax; j++){
 						double value = matriceLue[i][j];
 						cell = ((C_SoilCellMarine)this.landscape.getGrid()[i][j]);
 						cell.setSpeedNorthward_UmeterPerSecond(value);

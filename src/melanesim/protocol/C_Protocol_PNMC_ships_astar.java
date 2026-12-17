@@ -20,7 +20,7 @@ import thing.ground.landscape.C_LandscapeMarineGraphed;
  * Les chemins sont gardés dans {@link #paths}.
  * @see I_ConstantPNMC#HARBOURS
  * @author MIAGE 2026 */
-public class C_Protocol_PNMC_ships_astar extends C_Protocol_PNMC_ships {
+public class C_Protocol_PNMC_ships_astar extends C_Protocol_PNMC_ship {
 	//
 	// FIELDS
 	//
@@ -72,8 +72,6 @@ public class C_Protocol_PNMC_ships_astar extends C_Protocol_PNMC_ships {
 			}
 		}
 	}
-	@Override
-	protected double getCargoPopulation() { return 0.; }
 	@Override
 	protected void initPopulations() {
 		super.initPopulations();

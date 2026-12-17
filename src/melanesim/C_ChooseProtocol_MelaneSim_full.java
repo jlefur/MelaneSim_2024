@@ -35,6 +35,7 @@ public class C_ChooseProtocol_MelaneSim_full extends C_ChooseProtocol_Rodents im
 	private JPanel pnmc_temperatureBox = new JPanel();
 	private JPanel pnmc_shipBox = new JPanel();
 	private JPanel pnmc_whaleBox = new JPanel();
+	private JPanel pnmc_shipAstarBox = new JPanel();
 
 	public static void main(String[] args) { new C_ChooseProtocol_MelaneSim_full(); }
 	public C_ChooseProtocol_MelaneSim_full() {
@@ -76,6 +77,12 @@ public class C_ChooseProtocol_MelaneSim_full extends C_ChooseProtocol_Rodents im
 		this.pnmc_whaleBox.add(addImageButton("icons/titleWhale.gif","PNMC6-whale"));
 		this.panel.add(pnmc_whaleBox);
 
+		pnmc_shipAstarBox.setLayout(new BoxLayout(pnmc_shipAstarBox,BoxLayout.X_AXIS));
+		pnmc_shipAstarBox.setBorder(BorderFactory.createTitledBorder(
+		        "+A* ships sailing between harbours"));
+		this.pnmc_shipAstarBox.add(addImageButton("icons/titleShips.gif","PNMC6-ships_astar"));
+		this.panel.add(pnmc_shipAstarBox);
+		
 		this.pack();
 		this.setVisible(true);
 	}
